@@ -1,0 +1,2535 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>WallDrop — Aesthetic Poster Review & Survey</title>
+  <meta name="description" content="Help us review and vote on our upcoming collection of aesthetic wall art posters. Preview designs in simulated room settings and tell us what you think!"/>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300..800&family=Playfair+Display:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <style>
+    /* ── DESIGN SYSTEM & TOKENS ── */
+    :root, [data-theme="light"] {
+      --color-bg: #f9f7f2;
+      --color-surface: #ffffff;
+      --color-surface-2: #f2ede4;
+      --color-surface-offset: #eae3d5;
+      --color-surface-dynamic: #dfd7c6;
+      --color-divider: #e6ded0;
+      --color-border: rgba(45, 38, 27, 0.08);
+      --color-text: #1d1a16;
+      --color-text-muted: #6e6454;
+      --color-text-faint: #a09482;
+      --color-text-inverse: #f9f7f2;
+      --color-primary: #c2591a;
+      --color-primary-hover: #a14510;
+      --color-primary-active: #803307;
+      --color-primary-highlight: #fdf2ea;
+      --color-success: #2e6930;
+      --color-success-bg: #eaf5eb;
+      --color-error: #b73225;
+      --color-error-bg: #fdf0ee;
+      --radius-sm: 0.375rem;
+      --radius-md: 0.625rem;
+      --radius-lg: 1rem;
+      --radius-xl: 1.5rem;
+      --radius-2xl: 2.25rem;
+      --radius-full: 9999px;
+      --shadow-sm: 0 2px 4px rgba(45, 38, 27, 0.04);
+      --shadow-md: 0 10px 24px rgba(45, 38, 27, 0.08);
+      --shadow-lg: 0 20px 48px rgba(45, 38, 27, 0.12);
+      --shadow-poster: 0 12px 32px rgba(45, 38, 27, 0.2);
+      --tr: 250ms cubic-bezier(0.2, 0.8, 0.2, 1);
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body: 'Outfit', system-ui, sans-serif;
+      --cw-narrow: 680px;
+      --cw: 1040px;
+      --cw-wide: 1240px;
+      
+      --text-xs: clamp(0.75rem, 0.7rem + 0.2vw, 0.875rem);
+      --text-sm: clamp(0.875rem, 0.82rem + 0.25vw, 1rem);
+      --text-base: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
+      --text-lg: clamp(1.125rem, 1.05rem + 0.5vw, 1.375rem);
+      --text-xl: clamp(1.375rem, 1.25rem + 1vw, 2rem);
+      --text-2xl: clamp(1.875rem, 1.5rem + 2vw, 3rem);
+      --text-hero: clamp(2.5rem, 1.5rem + 4.5vw, 4.75rem);
+      
+      --sp1:.25rem; --sp2:.5rem; --sp3:.75rem; --sp4:1rem; --sp5:1.25rem;
+      --sp6:1.5rem; --sp8:2rem; --sp10:2.5rem; --sp12:3rem; --sp16:4rem; --sp20:5rem;
+    }
+    
+    [data-theme="dark"] {
+      --color-bg: #13110e;
+      --color-surface: #1c1915;
+      --color-surface-2: #24201b;
+      --color-surface-offset: #2e2a23;
+      --color-surface-dynamic: #38332b;
+      --color-divider: #332d25;
+      --color-border: rgba(253, 242, 230, 0.06);
+      --color-text: #f5ede2;
+      --color-text-muted: #a69885;
+      --color-text-faint: #6e6456;
+      --color-text-inverse: #13110e;
+      --color-primary: #e66f2c;
+      --color-primary-hover: #f1874b;
+      --color-primary-active: #fa9d6a;
+      --color-primary-highlight: #2c1a0e;
+      --color-success: #5ca361;
+      --color-success-bg: #162417;
+      --color-error: #e05c50;
+      --color-error-bg: #2b1715;
+      --shadow-sm: 0 2px 4px rgba(0,0,0,0.3);
+      --shadow-md: 0 10px 24px rgba(0,0,0,0.4);
+      --shadow-lg: 0 20px 48px rgba(0,0,0,0.5);
+      --shadow-poster: 0 12px 32px rgba(0,0,0,0.6);
+    }
+    
+    /* ── BASE STYLES ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+    body { min-height: 100dvh; font-family: var(--font-body); font-size: var(--text-base); color: var(--color-text); background: var(--color-bg); line-height: 1.6; transition: background var(--tr), color var(--tr); }
+    img, svg { display: block; max-width: 100%; height: auto; }
+    h1, h2, h3, h4 { line-height: 1.15; text-wrap: balance; font-weight: 700; }
+    p, li { text-wrap: pretty; max-width: 68ch; }
+    input, select, textarea, button { font: inherit; color: inherit; }
+    button { cursor: pointer; background: none; border: none; }
+    a, button, [role="button"], input, textarea, select { transition: color var(--tr), background var(--tr), border-color var(--tr), box-shadow var(--tr), opacity var(--tr), transform var(--tr); }
+    :focus-visible { outline: 2px solid var(--color-primary); outline-offset: 3px; border-radius: var(--radius-sm); }
+    
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--color-bg); }
+    ::-webkit-scrollbar-thumb { background: var(--color-surface-offset); border-radius: var(--radius-full); }
+    ::-webkit-scrollbar-thumb:hover { background: var(--color-text-faint); }
+    
+    /* ── NAVIGATION ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: var(--sp4) var(--sp8);
+      background: color-mix(in oklch, var(--color-bg) 85%, transparent);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--color-border);
+    }
+    .logo { display: flex; align-items: center; gap: var(--sp3); text-decoration: none; color: var(--color-text); }
+    .logo-mark svg { color: var(--color-primary); }
+    .logo-text { font-family: var(--font-display); font-size: var(--text-lg); font-weight: 800; letter-spacing: -.02em; }
+    .logo-text span { color: var(--color-primary); font-style: italic; font-weight: 400; }
+    .nav-links { display: flex; align-items: center; gap: var(--sp6); }
+    .nav-link { font-size: var(--text-sm); font-weight: 600; color: var(--color-text-muted); text-decoration: none; padding: var(--sp2) var(--sp1); border-bottom: 2px solid transparent; }
+    .nav-link:hover { color: var(--color-text); }
+    .nav-link.active { color: var(--color-primary); border-color: var(--color-primary); }
+    .nav-actions { display: flex; align-items: center; gap: var(--sp4); }
+    .theme-btn { width: 42px; height: 42px; border-radius: var(--radius-full); background: var(--color-surface-2); color: var(--color-text-muted); display: flex; align-items: center; justify-content: center; border: 1px solid var(--color-border); }
+    .theme-btn:hover { background: var(--color-surface-offset); color: var(--color-text); transform: scale(1.05); }
+    
+    /* ── HERO ── */
+    .hero {
+      padding: clamp(var(--sp6), 4vw, var(--sp10)) var(--sp8);
+      max-width: var(--cw-wide); margin: 0 auto;
+      display: grid; grid-template-columns: 1.12fr 0.88fr; gap: var(--sp8); align-items: center;
+      min-height: 70vh;
+    }
+    .hero-eyebrow { display: inline-flex; align-items: center; gap: var(--sp2); font-size: var(--text-xs); font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--color-primary); background: var(--color-primary-highlight); padding: var(--sp1) var(--sp4); border-radius: var(--radius-full); margin-bottom: var(--sp5); border: 1px solid color-mix(in oklch, var(--color-primary) 15%, transparent); }
+    .hero h1 { font-family: var(--font-display); font-size: var(--text-hero); font-weight: 800; color: var(--color-text); margin-bottom: var(--sp5); line-height: 1.05; letter-spacing: -0.01em; }
+    .hero h1 em { font-style: italic; color: var(--color-primary); font-weight: 400; }
+    .hero-sub { font-size: var(--text-base); color: var(--color-text-muted); margin-bottom: var(--sp8); max-width: 52ch; line-height: 1.7; }
+    .hero-cta { display: inline-flex; align-items: center; gap: var(--sp3); background: var(--color-primary); color: var(--color-text-inverse); font-size: var(--text-sm); font-weight: 700; padding: var(--sp4) var(--sp8); border-radius: var(--radius-full); text-decoration: none; border: none; box-shadow: var(--shadow-sm); }
+    .hero-cta:hover { background: var(--color-primary-hover); transform: translateY(-3px); box-shadow: var(--shadow-md); }
+    .hero-cta:active { transform: translateY(-1px); }
+    .hero-notes { display: flex; flex-direction: column; gap: var(--sp2); margin-top: var(--sp6); }
+    .hero-note { display: flex; align-items: center; gap: var(--sp2); font-size: var(--text-xs); color: var(--color-text-muted); }
+    .hero-note svg { color: var(--color-primary); }
+    
+    /* Decorative Poster Stack */
+    .poster-stack { position: relative; height: 500px; display: flex; align-items: center; justify-content: center; }
+    .ps-card {
+      position: absolute; border-radius: var(--radius-lg); overflow: hidden;
+      box-shadow: var(--shadow-poster);
+      border: 6px solid #fff;
+      transition: transform var(--tr), z-index var(--tr);
+    }
+    [data-theme="dark"] .ps-card { border-color: var(--color-surface-offset); }
+    .ps-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .ps-card:nth-child(1) { width: 220px; height: 300px; transform: translate(-100px, -30px) rotate(-8deg); z-index: 1; }
+    .ps-card:nth-child(2) { width: 250px; height: 350px; transform: translate(0, 0) rotate(1.5deg); z-index: 3; }
+    .ps-card:nth-child(3) { width: 210px; height: 290px; transform: translate(110px, 40px) rotate(6deg); z-index: 2; }
+    .ps-badge { position: absolute; bottom: var(--sp4); right: var(--sp4); background: var(--color-primary); color: var(--color-text-inverse); font-size: var(--text-xs); font-weight: 700; padding: var(--sp2) var(--sp4); border-radius: var(--radius-full); z-index: 10; box-shadow: var(--shadow-sm); }
+    
+    /* Hover effects on stack */
+    .poster-stack:hover .ps-card:nth-child(1) { transform: translate(-120px, -40px) rotate(-12deg); }
+    .poster-stack:hover .ps-card:nth-child(2) { transform: translate(0, -10px) rotate(0deg); }
+    .poster-stack:hover .ps-card:nth-child(3) { transform: translate(130px, 50px) rotate(10deg); }
+
+    /* ── GENERAL SECTIONS ── */
+    .section { padding: clamp(var(--sp8), 4vw, var(--sp12)) var(--sp8); }
+    .sec-wrap { max-width: var(--cw); margin: 0 auto; }
+    .sec-wrap-wide { max-width: var(--cw-wide); margin: 0 auto; }
+    .sec-header { text-align: center; margin-bottom: var(--sp6); display: flex; flex-direction: column; align-items: center; }
+    .sec-tag { font-size: var(--text-xs); font-weight: 700; text-transform: uppercase; letter-spacing: .12em; color: var(--color-primary); margin-bottom: var(--sp3); background: var(--color-primary-highlight); padding: var(--sp1) var(--sp3); border-radius: var(--radius-full); border: 1px solid rgba(194, 89, 26, 0.15); }
+    .sec-title { font-family: var(--font-display); font-size: var(--text-2xl); font-weight: 800; color: var(--color-text); margin-bottom: var(--sp4); letter-spacing: -0.01em; }
+    .sec-desc { font-size: var(--text-base); color: var(--color-text-muted); max-width: 60ch; }
+    
+    /* ── GALLERY CONTROLS (FILTER & SEARCH) ── */
+    .gallery-controls {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: var(--sp4); margin-bottom: var(--sp6); flex-wrap: wrap;
+    }
+    .filter-tabs { display: flex; gap: var(--sp2); flex-wrap: wrap; }
+    .filter-tab {
+      padding: var(--sp2) var(--sp5); border-radius: var(--radius-full);
+      font-size: var(--text-sm); font-weight: 600; color: var(--color-text-muted);
+      background: var(--color-surface); border: 1px solid var(--color-border);
+    }
+    .filter-tab:hover { background: var(--color-surface-2); color: var(--color-text); }
+    .filter-tab.active { background: var(--color-primary); color: var(--color-text-inverse); border-color: var(--color-primary); }
+    
+    .search-wrapper { position: relative; min-width: 280px; flex: 1; max-width: 400px; }
+    .search-wrapper svg { position: absolute; left: var(--sp4); top: 50%; transform: translateY(-50%); color: var(--color-text-faint); pointer-events: none; }
+    .search-input {
+      width: 100%; padding: var(--sp3) var(--sp4) var(--sp3) var(--sp10);
+      background: var(--color-surface); border: 1px solid var(--color-border);
+      border-radius: var(--radius-full); font-size: var(--text-sm); color: var(--color-text);
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--color-primary); box-shadow: 0 0 0 3px var(--color-primary-highlight); }
+    
+    /* ── POSTER CARDS ── */
+    .poster-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: var(--sp8); align-items: start; }
+    .poster-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex; flex-direction: column;
+      transform: translateY(0);
+      transition: box-shadow var(--tr), transform var(--tr), opacity 0.4s ease;
+    }
+    .poster-card:hover { box-shadow: var(--shadow-md); transform: translateY(-4px); }
+    .poster-card.hidden { display: none; opacity: 0; }
+    
+    .poster-img-wrap { position: relative; aspect-ratio: 3/4; overflow: hidden; background: var(--color-surface-2); }
+    .poster-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+    .poster-card:hover .poster-img-wrap img { transform: scale(1.03); }
+    
+    .poster-number { position: absolute; top: var(--sp4); left: var(--sp4); background: rgba(19, 17, 14, 0.7); color: #fff; font-size: var(--text-xs); font-weight: 700; padding: 2px var(--sp3); border-radius: var(--radius-full); backdrop-filter: blur(4px); border: 1px solid rgba(255,255,255,0.1); }
+    .poster-tag-pill { position: absolute; top: var(--sp4); right: var(--sp4); font-size: var(--text-xs); font-weight: 700; padding: 2px var(--sp3); border-radius: var(--radius-full); backdrop-filter: blur(4px); color: #fff; border: 1px solid rgba(255,255,255,0.1); }
+    
+    /* Floating Preview Trigger inside image */
+    .img-preview-trigger {
+      position: absolute; bottom: var(--sp4); left: 50%; transform: translateX(-50%) translateY(10px);
+      opacity: 0; pointer-events: none;
+      background: var(--color-surface); color: var(--color-text);
+      font-size: var(--text-xs); font-weight: 700; padding: var(--sp2) var(--sp4);
+      border-radius: var(--radius-full); display:flex; align-items:center; gap:var(--sp2);
+      box-shadow: var(--shadow-md); transition: opacity var(--tr), transform var(--tr);
+      z-index: 5; border: 1px solid var(--color-border);
+    }
+    .poster-img-wrap:hover .img-preview-trigger { opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto; }
+    .img-preview-trigger:hover { background: var(--color-primary); color: var(--color-text-inverse); }
+    
+    .poster-body { padding: var(--sp4) var(--sp5); display: flex; flex-direction: column; }
+    .poster-name { font-family: var(--font-display); font-size: var(--text-lg); font-weight: 800; color: var(--color-text); margin-bottom: var(--sp1); }
+    .poster-desc { font-size: var(--text-sm); color: var(--color-text-muted); margin-bottom: var(--sp2); line-height: 1.5; }
+    
+    /* Size Chips under description */
+    .poster-size-row { display: flex; gap: var(--sp2); margin-bottom: var(--sp2); flex-wrap: wrap; }
+    .size-chip {
+      font-size: var(--text-xs); font-weight: 600;
+      padding: 3px var(--sp3); border: 1.5px solid var(--color-divider);
+      border-radius: var(--radius-full); color: var(--color-text-muted);
+    }
+
+    /* Yes/No Toggle */
+    .vote-question { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: color-mix(in oklch, var(--color-primary) 75%, var(--color-text-muted)); margin-top: 8px; margin-bottom: 4px; }
+    .buy-toggle { display: flex; gap: var(--sp2); margin-bottom: 0; }
+    .buy-btn {
+      flex: 1; padding: var(--sp3) var(--sp2);
+      border: 1.5px solid var(--color-divider);
+      border-radius: var(--radius-md);
+      font-size: var(--text-sm); font-weight: 700;
+      color: var(--color-text-muted);
+      background: var(--color-bg);
+      display: flex; align-items: center; justify-content: center; gap: var(--sp2);
+    }
+    .buy-btn:hover { border-color: var(--color-primary); color: var(--color-text); background: var(--color-primary-highlight); }
+    .buy-btn.yes.selected { border-color: var(--color-success); color: var(--color-success); background: var(--color-success-bg); }
+    .buy-btn.no.selected { border-color: var(--color-error); color: var(--color-error); background: var(--color-error-bg); }
+    
+    /* Price and Location Input Panel (Reveals dynamically using Grid template-rows transition) */
+    .review-details-drawer {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0; overflow: hidden;
+      transition: grid-template-rows 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.3s ease;
+    }
+    .review-details-drawer.visible {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      border-top: 1px dashed var(--color-divider);
+      margin-top: 12px;
+      padding-top: 12px;
+    }
+    .drawer-inner {
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp2);
+    }
+    .drawer-label { font-size: 0.75rem; font-weight: 700; color: color-mix(in oklch, var(--color-primary) 75%, var(--color-text-muted)); text-transform: uppercase; letter-spacing: .08em; margin-top: 4px; margin-bottom: 4px; }
+    
+    /* Custom button-grid inputs */
+    .survey-options-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+    .opt-btn {
+      padding: var(--sp2) var(--sp3); text-align: center; border: 1.5px solid var(--color-divider);
+      border-radius: var(--radius-md); font-size: var(--text-xs); font-weight: 600;
+      color: var(--color-text-muted); background: var(--color-bg);
+    }
+    .opt-btn:hover { border-color: var(--color-primary); color: var(--color-text); background: var(--color-primary-highlight); }
+    .opt-btn.selected { border-color: var(--color-primary); color: var(--color-primary); background: var(--color-primary-highlight); font-weight: 700; }
+    
+    /* Custom Text inputs inside card */
+    .card-text-input {
+      width: 100%; padding: var(--sp2) var(--sp3); border: 1.5px solid var(--color-divider);
+      border-radius: var(--radius-md); font-size: var(--text-xs); background: var(--color-bg);
+      outline: none; color: var(--color-text);
+    }
+    .card-text-input:focus { border-color: var(--color-primary); }
+
+    /* ── INTERACTIVE ROOM CUSTOMIZER MODAL ── */
+    .customizer-backdrop {
+      position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+      z-index: 200; display: flex; align-items: center; justify-content: center;
+      background: rgba(19, 17, 14, 0.65); backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+    }
+    .customizer-backdrop.open { opacity: 1; pointer-events: auto; }
+    .customizer-window {
+      background: var(--color-surface); border-radius: var(--radius-xl);
+      width: 92%; max-width: 1040px; height: 85dvh;
+      box-shadow: var(--shadow-lg); border: 1px solid var(--color-border);
+      display: grid; grid-template-columns: 1.25fr 1fr; overflow: hidden;
+      transform: scale(0.95); transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .customizer-backdrop.open .customizer-window { transform: scale(1); }
+    
+    /* Mockup View (Left Side) */
+    .customizer-view {
+      position: relative; overflow: hidden; display: flex;
+      flex-direction: column; align-items: center; justify-content: center;
+      padding: var(--sp8); background: #f4ede1; /* initial room background */
+      transition: background-color 0.4s ease; border-right: 1px solid var(--color-border);
+    }
+    .customizer-wall {
+      position: relative; width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+    }
+    
+    /* Virtual Wall Frames */
+    .virtual-frame {
+      position: relative; background: var(--color-surface-2);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 10; margin-bottom: var(--sp12);
+    }
+    .virtual-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    
+    /* Size classes */
+    .v-size-a3 { width: 150px; height: 200px; }
+    .v-size-a2 { width: 210px; height: 280px; }
+    .v-size-a1 { width: 270px; height: 360px; }
+    
+    /* Frame classes */
+    .v-frame-none { border: none; box-shadow: 0 10px 24px rgba(0,0,0,0.25); }
+    .v-frame-black { border: 10px solid #141414; outline: 1.5px solid #000; box-shadow: 0 15px 35px rgba(0,0,0,0.35); }
+    .v-frame-oak { border: 10px solid #dbb388; outline: 1.5px solid #b89163; box-shadow: 0 15px 35px rgba(0,0,0,0.3); }
+    .v-frame-walnut { border: 10px solid #56392c; outline: 1.5px solid #3d281f; box-shadow: 0 15px 35px rgba(0,0,0,0.35); }
+    
+    /* Furniture vector layers at the bottom */
+    .virtual-furniture {
+      position: absolute; bottom: 0; left: 0; width: 100%; height: 130px;
+      background-size: contain; background-repeat: no-repeat;
+      background-position: bottom center; pointer-events: none; z-index: 15;
+      transition: background-image 0.3s ease; opacity: 0.9;
+    }
+    .virtual-furniture.room-living {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 200'%3E%3Cpath opacity='0.9' d='M70,130 L90,130 L85,170 L75,170 Z' fill='%237a6e5a'/%3E%3Cpath d='M80,130 Q80,90 60,80 Q80,95 80,130 M80,130 Q85,80 110,75 Q85,90 80,130 M80,130 Q75,70 85,60 Q78,85 80,130' fill='%238d9980'/%3E%3Crect x='180' y='50' width='440' height='70' rx='15' fill='%234d4435' opacity='0.9'/%3E%3Crect x='160' y='100' width='480' height='40' rx='10' fill='%233a3225'/%3E%3Crect x='130' y='80' width='40' height='60' rx='8' fill='%233a3225'/%3E%3Crect x='630' y='80' width='40' height='60' rx='8' fill='%233a3225'/%3E%3Crect x='190' y='65' width='200' height='35' rx='5' fill='%23665c4c' opacity='0.8'/%3E%3Crect x='410' y='65' width='200' height='35' rx='5' fill='%23665c4c' opacity='0.8'/%3E%3Cline x1='200' y1='140' x2='190' y2='175' stroke='%233a3225' stroke-width='8' stroke-linecap='round'/%3E%3Cline x1='600' y1='140' x2='610' y2='175' stroke='%233a3225' stroke-width='8' stroke-linecap='round'/%3E%3C/svg%3E");
+    }
+    .virtual-furniture.room-bedroom {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 200'%3E%3Crect x='120' y='40' width='560' height='110' rx='8' fill='%233a3225' opacity='0.8'/%3E%3Crect x='100' y='120' width='600' height='60' rx='10' fill='%23f4ede1' stroke='%233a3225' stroke-width='2'/%3E%3Cpath d='M100,140 L700,140 L700,180 L100,180 Z' fill='%23665c4c' opacity='0.9'/%3E%3Crect x='160' y='80' width='200' height='40' rx='10' fill='%23ffffff' stroke='%233a3225' stroke-width='2'/%3E%3Crect x='440' y='80' width='200' height='40' rx='10' fill='%23ffffff' stroke='%233a3225' stroke-width='2'/%3E%3Crect x='40' y='110' width='50' height='70' rx='4' fill='%234d4435'/%3E%3Cpath d='M55,110 L75,110 L70,90 L60,90 Z' fill='%23c2591a'/%3E%3Cline x1='65' y1='90' x2='65' y2='80' stroke='%233a3225' stroke-width='3'/%3E%3Cpath d='M57,80 L73,80 L77,65 L53,65 Z' fill='%23e6ded0'/%3E%3C/svg%3E");
+    }
+    .virtual-furniture.room-office {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 200'%3E%3Crect x='50' y='140' width='700' height='15' rx='3' fill='%234d4435'/%3E%3Crect x='80' y='155' width='15' height='45' fill='%233a3225'/%3E%3Crect x='705' y='155' width='15' height='45' fill='%233a3225'/%3E%3Cpath d='M350,140 L350,105 L450,105 L450,140 Z' fill='%232d261b' opacity='0.9'/%3E%3Cpath d='M380,200 L420,200 L410,140 L390,140 Z' fill='%231d1a16'/%3E%3Crect x='220' y='90' width='40' height='50' rx='2' fill='%232d261b' opacity='0.8'/%3E%3Cpath d='M340,140 L460,140 L470,136 L330,136 Z' fill='%23a09482'/%3E%3Crect x='350' y='95' width='100' height='35' rx='3' fill='%233a3225' stroke='%23a09482' stroke-width='2'/%3E%3Cpath d='M120,140 L140,140 L130,137 Z' fill='%233a3225'/%3E%3Cpath d='M130,137 L150,100 L130,80' fill='none' stroke='%233a3225' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M120,85 L140,75 L135,65 L115,75 Z' fill='%23c2591a'/%3E%3C/svg%3E");
+    }
+    
+    /* Control Panel Sidebar (Right) */
+    .customizer-sidebar {
+      padding: var(--sp8); display: flex; flex-direction: column;
+      gap: var(--sp6); overflow-y: auto; height: 100%; background: var(--color-surface);
+    }
+    .customizer-header { display: flex; justify-content: space-between; align-items: flex-start; }
+    .customizer-title-wrap { display: flex; flex-direction: column; gap: 2px; }
+    .customizer-close { width: 36px; height: 36px; border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; background: var(--color-surface-2); color: var(--color-text-muted); border: 1px solid var(--color-border); }
+    .customizer-close:hover { background: var(--color-surface-offset); color: var(--color-text); }
+    
+    /* Settings section inside customizer sidebar */
+    .setting-group { display: flex; flex-direction: column; gap: var(--sp2); }
+    .setting-title { font-size: var(--text-xs); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-text-muted); }
+    
+    /* Wall colors swatch circles */
+    .swatches-row { display: flex; gap: var(--sp3); }
+    .swatch-btn {
+      width: 32px; height: 32px; border-radius: var(--radius-full);
+      position: relative; border: 2px solid transparent; box-shadow: var(--shadow-sm);
+    }
+    .swatch-btn.selected { border-color: var(--color-primary); transform: scale(1.1); }
+    .swatch-btn::after {
+      content: ''; position: absolute; inset: 2px; border-radius: var(--radius-full);
+      background: var(--swatch-color); border: 1px solid rgba(0,0,0,0.1);
+    }
+    
+    /* Toggle Option Buttons */
+    .toggle-row { display: flex; gap: var(--sp2); }
+    .toggle-btn {
+      flex: 1; padding: var(--sp2) var(--sp3); text-align: center; border-radius: var(--radius-md);
+      font-size: var(--text-xs); font-weight: 600; border: 1.5px solid var(--color-divider);
+      color: var(--color-text-muted); background: var(--color-bg);
+    }
+    .toggle-btn:hover { border-color: var(--color-primary); color: var(--color-text); }
+    .toggle-btn.selected { border-color: var(--color-primary); color: var(--color-primary); background: var(--color-primary-highlight); font-weight: 700; }
+    
+    /* Split Vote Panel inside Customizer */
+    .modal-vote-box {
+      border: 1px solid var(--color-border); border-radius: var(--radius-lg);
+      padding: var(--sp4); background: var(--color-surface-2); display: flex;
+      flex-direction: column; gap: var(--sp3); margin-top: var(--sp4);
+    }
+
+    /* ── STICKY PROGRESS DASHBOARD ── */
+    .progress-banner {
+      position: fixed; bottom: var(--sp6); left: 50%; transform: translateX(-50%) translateY(100px);
+      width: 90%; max-width: 620px; background: var(--color-surface);
+      border: 1.5px solid var(--color-primary); border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-lg); z-index: 100;
+      padding: var(--sp3) var(--sp5); display: flex; align-items: center; justify-content: space-between;
+      gap: var(--sp4); opacity: 0; pointer-events: none; transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s ease;
+    }
+    .progress-banner.visible { transform: translateX(-50%) translateY(0); opacity: 1; pointer-events: auto; }
+    .progress-info { display: flex; flex-direction: column; gap: 2px; }
+    .progress-title-text { font-weight: 700; font-size: var(--text-sm); display: flex; align-items: center; gap: var(--sp2); }
+    .progress-bar-container { width: 140px; height: 8px; background: var(--color-surface-offset); border-radius: var(--radius-full); overflow: hidden; border: 1px solid var(--color-border); }
+    .progress-bar-fill { height: 100%; width: 0%; background: var(--color-primary); border-radius: var(--radius-full); transition: width 0.3s ease; }
+    .progress-meta-text { font-size: var(--text-xs); color: var(--color-text-muted); }
+    .progress-action-btn {
+      display: inline-flex; align-items: center; gap: var(--sp2);
+      background: var(--color-primary); color: var(--color-text-inverse);
+      font-size: var(--text-xs); font-weight: 700; padding: var(--sp3) var(--sp5);
+      border-radius: var(--radius-full); text-decoration: none;
+    }
+    .progress-action-btn:hover { background: var(--color-primary-hover); transform: translateY(-2px); }
+    
+    /* ── SURVEY & CONTACT FORM ── */
+    .contact-form-wrap {
+      max-width: 720px; margin: 0 auto;
+      background: var(--color-surface); border: 1px solid var(--color-border);
+      border-radius: var(--radius-xl); box-shadow: var(--shadow-lg); overflow: hidden;
+    }
+    .cf-header { padding: var(--sp6) var(--sp8); background: var(--color-surface-offset); border-bottom: 1px solid var(--color-border); }
+    .cf-header-tag { font-size: var(--text-xs); font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--color-primary); margin-bottom: var(--sp1); }
+    .cf-header h2 { font-family: var(--font-display); font-size: var(--text-xl); font-weight: 800; color: var(--color-text); margin-bottom: var(--sp2); }
+    .cf-header p { font-size: var(--text-sm); color: var(--color-text-muted); max-width: 52ch; }
+    
+    .cf-body { padding: var(--sp8); display: flex; flex-direction: column; gap: var(--sp6); }
+    .cf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp5); }
+    .cf-full { grid-column: 1 / -1; }
+    
+    .form-group { display: flex; flex-direction: column; gap: var(--sp2); }
+    .form-label { font-size: var(--text-sm); font-weight: 700; color: var(--color-text); }
+    .req { color: var(--color-error); margin-left: 2px; }
+    .form-hint { font-size: var(--text-xs); color: var(--color-text-muted); margin-top: calc(-1 * var(--sp1)); }
+    
+    .form-input, .form-select, .form-textarea {
+      width: 100%; padding: var(--sp3) var(--sp4);
+      border: 1.5px solid var(--color-divider); border-radius: var(--radius-md);
+      background: var(--color-bg); font-size: var(--text-sm); color: var(--color-text);
+      outline: none;
+    }
+    .form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--color-primary); box-shadow: 0 0 0 3px var(--color-primary-highlight); }
+    .form-textarea { resize: vertical; min-height: 100px; }
+    
+    .form-select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236e6454' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right var(--sp4) center;
+      padding-right: var(--sp10);
+    }
+    
+    /* Social Finder row */
+    .source-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: var(--sp2); }
+    .source-chip {
+      padding: var(--sp2) var(--sp3); text-align: center; font-size: var(--text-xs);
+      font-weight: 600; color: var(--color-text-muted); background: var(--color-bg);
+      border: 1.5px solid var(--color-divider); border-radius: var(--radius-full);
+    }
+    .source-chip:hover { border-color: var(--color-primary); color: var(--color-text); }
+    .source-chip.selected { border-color: var(--color-primary); color: var(--color-primary); background: var(--color-primary-highlight); }
+    
+    /* Live Summary Card inside form */
+    .feedback-live-summary {
+      background: var(--color-primary-highlight); border: 1.5px dashed var(--color-primary);
+      border-radius: var(--radius-lg); padding: var(--sp5); display: flex; flex-direction: column; gap: var(--sp3);
+    }
+    .summary-heading { font-size: var(--text-sm); font-weight: 700; color: var(--color-primary); display: flex; align-items: center; gap: var(--sp2); }
+    .summary-empty-text { font-size: var(--text-xs); color: var(--color-text-muted); font-style: italic; }
+    .summary-list { list-style: none; display: flex; flex-direction: column; gap: var(--sp2); }
+    .summary-item { display: flex; align-items: center; justify-content: space-between; font-size: var(--text-xs); border-bottom: 1px solid color-mix(in oklch, var(--color-primary) 10%, transparent); padding-bottom: var(--sp1); }
+    .summary-item-name { font-weight: 700; }
+    .summary-item-meta { color: var(--color-text-muted); }
+    
+    /* Submit row */
+    .submit-row {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: var(--sp4); margin-top: var(--sp6);
+      padding-top: var(--sp6); border-top: 1px solid var(--color-divider);
+    }
+    .submit-note { font-size: var(--text-xs); color: var(--color-text-faint); max-width: 34ch; }
+    .btn-submit {
+      display: inline-flex; align-items: center; gap: var(--sp3);
+      background: var(--color-primary); color: var(--color-text-inverse);
+      font-size: var(--text-sm); font-weight: 700; padding: var(--sp4) var(--sp8);
+      border-radius: var(--radius-full); border: none; box-shadow: var(--shadow-sm);
+    }
+    .btn-submit:hover { background: var(--color-primary-hover); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .btn-submit:active { transform: translateY(0); }
+    
+    /* Success Display state */
+    .cf-success {
+      display: none; flex-direction: column; align-items: center; text-align: center;
+      gap: var(--sp6); padding: var(--sp12) var(--sp8);
+    }
+    .cf-success.show { display: flex; animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    .success-ring { width: 76px; height: 76px; background: var(--color-success-bg); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--color-success); border: 1px solid rgba(46, 105, 48, 0.15); }
+    .success-title { font-family: var(--font-display); font-size: var(--text-2xl); font-weight: 800; color: var(--color-text); }
+    .success-sub { font-size: var(--text-sm); color: var(--color-text-muted); max-width: 46ch; }
+    .success-card { background: var(--color-surface-2); border-radius: var(--radius-lg); padding: var(--sp6); width: 100%; max-width: 440px; text-align: left; border: 1px solid var(--color-border); }
+    .sc-row { display: flex; justify-content: space-between; align-items: flex-start; padding: var(--sp3) 0; border-bottom: 1px solid var(--color-divider); gap: var(--sp4); }
+    .sc-row:last-child { border: none; }
+    .sc-lbl { font-size: var(--text-xs); color: var(--color-text-muted); flex-shrink: 0; }
+    .sc-val { font-size: var(--text-xs); font-weight: 700; color: var(--color-text); text-align: right; }
+    
+    /* ── RESPONSIVE STYLES ── */
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: 1fr; min-height: auto; gap: var(--sp10); text-align: center; }
+      .hero h1 { margin-inline: auto; }
+      .hero-sub { margin-inline: auto; }
+      .hero-cta { margin-inline: auto; }
+      .hero-notes { align-items: center; }
+      .poster-stack { height: 380px; }
+      .ps-card:nth-child(1) { width: 160px; height: 220px; transform: translate(-70px, -20px) rotate(-8deg); }
+      .ps-card:nth-child(2) { width: 180px; height: 250px; }
+      .ps-card:nth-child(3) { width: 150px; height: 210px; transform: translate(75px, 25px) rotate(6deg); }
+      
+      .customizer-window { grid-template-columns: 1fr; height: 90dvh; }
+      .customizer-view { border-right: none; border-bottom: 1px solid var(--color-border); padding: var(--sp4); height: 50%; }
+      .customizer-sidebar { height: 50%; padding: var(--sp5); }
+      .virtual-frame { margin-bottom: var(--sp4); }
+      .v-size-a3 { width: 110px; height: 146px; }
+      .v-size-a2 { width: 145px; height: 193px; }
+      .v-size-a1 { width: 180px; height: 240px; }
+      .virtual-furniture { height: 80px; }
+    }
+    
+    @media (max-width: 640px) {
+      nav { padding: var(--sp3) var(--sp4); }
+      .nav-links { display: none; }
+      .hero { padding: var(--sp8) var(--sp4); }
+      .section { padding: var(--sp8) var(--sp4); }
+      .poster-grid { grid-template-columns: 1fr; }
+      .cf-grid { grid-template-columns: 1fr; }
+      .cf-body { padding: var(--sp4); }
+      .cf-header { padding: var(--sp5) var(--sp4); }
+      .submit-row { flex-direction: column; align-items: stretch; text-align: center; }
+      .btn-submit { justify-content: center; }
+      .progress-banner { flex-direction: column; padding: var(--sp4); text-align: center; gap: var(--sp3); }
+      .progress-bar-container { width: 100%; }
+      .progress-bar-fill { height: 100%; }
+      .progress-action-btn { width: 100%; justify-content: center; }
+      .gallery-controls { flex-direction: column; align-items: stretch; }
+      .search-wrapper { max-width: 100%; }
+    }
+    
+    /* ── FOOTER ── */
+    footer {
+      background: var(--color-surface-2);
+      border-top: 1px solid var(--color-border);
+      padding: var(--sp4) var(--sp8);
+      color: var(--color-text-muted);
+      transition: background var(--tr), border-color var(--tr);
+    }
+    .foot-inner {
+      max-width: var(--cw-wide);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--sp4);
+    }
+    .foot-brand {
+      font-family: var(--font-display);
+      font-size: var(--text-sm);
+      font-weight: 800;
+    }
+    .foot-brand span {
+      color: var(--color-primary);
+    }
+    .foot-note {
+      font-size: var(--text-xs);
+      color: var(--color-text-faint);
+    }
+    
+    /* ── ADMIN DASHBOARD ── */
+    .admin-float-btn {
+      position: fixed;
+      bottom: var(--sp6);
+      right: var(--sp6);
+      z-index: 150;
+      background: var(--color-primary);
+      color: var(--color-text-inverse);
+      width: 52px;
+      height: 52px;
+      border-radius: var(--radius-full);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-lg);
+      border: 2px solid var(--color-text-inverse);
+    }
+    .admin-float-btn:hover {
+      transform: scale(1.1) rotate(15deg);
+      background: var(--color-primary-hover);
+    }
+    
+    .admin-modal-backdrop {
+      position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+      z-index: 300; display: flex; align-items: center; justify-content: center;
+      background: rgba(19, 17, 14, 0.75); backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+    }
+    .admin-modal-backdrop.open { opacity: 1; pointer-events: auto; }
+    
+    .admin-dashboard {
+      background: var(--color-surface);
+      border-radius: var(--radius-xl);
+      width: 95%; max-width: 1100px; height: 85dvh;
+      box-shadow: var(--shadow-lg); border: 1px solid var(--color-border);
+      display: flex; flex-direction: column; overflow: hidden;
+      transform: scale(0.95); transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .admin-modal-backdrop.open .admin-dashboard { transform: scale(1); }
+    
+    .admin-header {
+      padding: var(--sp5) var(--sp8);
+      border-bottom: 1px solid var(--color-border);
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--color-surface-2);
+    }
+    .admin-title {
+      font-family: var(--font-display);
+      font-size: var(--text-xl);
+      font-weight: 800;
+      display: flex; align-items: center; gap: var(--sp3);
+    }
+    .admin-close {
+      width: 36px; height: 36px; border-radius: var(--radius-full);
+      display: flex; align-items: center; justify-content: center;
+      background: var(--color-surface-offset); color: var(--color-text-muted);
+    }
+    .admin-close:hover { background: var(--color-surface-dynamic); color: var(--color-text); }
+    
+    .admin-content {
+      flex: 1; overflow-y: auto; padding: var(--sp6) var(--sp8);
+      display: flex; flex-direction: column; gap: var(--sp6);
+    }
+    
+    /* Stats grid */
+    .admin-stats-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--sp4);
+    }
+    .stat-card {
+      background: var(--color-surface-2); border: 1px solid var(--color-border);
+      padding: var(--sp4) var(--sp5); border-radius: var(--radius-lg);
+      display: flex; flex-direction: column; gap: var(--sp1);
+    }
+    .stat-card-title { font-size: var(--text-xs); color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700; }
+    .stat-card-val { font-size: var(--text-xl); font-weight: 800; color: var(--color-primary); font-family: var(--font-display); }
+    .stat-card-desc { font-size: var(--text-xs); color: var(--color-text-faint); }
+    
+    /* Actions Row */
+    .admin-actions-row {
+      display: flex; align-items: center; justify-content: space-between; gap: var(--sp4); flex-wrap: wrap;
+    }
+    .admin-search-wrapper { position: relative; flex: 1; max-width: 350px; }
+    .admin-search-wrapper svg { position: absolute; left: var(--sp3); top: 50%; transform: translateY(-50%); color: var(--color-text-faint); }
+    .admin-search-input {
+      width: 100%; padding: var(--sp2) var(--sp3) var(--sp2) var(--sp8);
+      border: 1px solid var(--color-border); border-radius: var(--radius-md);
+      background: var(--color-surface-2); font-size: var(--text-xs); color: var(--color-text); outline: none;
+    }
+    .admin-search-input:focus { border-color: var(--color-primary); }
+    
+    .admin-btn-group { display: flex; gap: var(--sp2); }
+    .admin-btn {
+      padding: var(--sp2) var(--sp4); font-size: var(--text-xs); font-weight: 700;
+      border-radius: var(--radius-full); display: inline-flex; align-items: center; gap: var(--sp2);
+      background: var(--color-surface-offset); color: var(--color-text-muted); border: 1px solid var(--color-border);
+    }
+    .admin-btn:hover { background: var(--color-surface-dynamic); color: var(--color-text); }
+    .admin-btn.primary { background: var(--color-primary); color: var(--color-text-inverse); border-color: var(--color-primary); }
+    .admin-btn.primary:hover { background: var(--color-primary-hover); }
+    .admin-btn.danger { background: var(--color-error-bg); color: var(--color-error); border-color: color-mix(in oklch, var(--color-error) 20%, transparent); }
+    .admin-btn.danger:hover { background: var(--color-error); color: var(--color-text-inverse); }
+    
+    /* Table styling */
+    .table-container {
+      border: 1px solid var(--color-border); border-radius: var(--radius-lg); overflow: auto;
+      -webkit-overflow-scrolling: touch; background: var(--color-surface);
+    }
+    .admin-table {
+      width: 100%; border-collapse: collapse; text-align: left; font-size: var(--text-sm);
+    }
+    .admin-table th, .admin-table td { padding: var(--sp4) var(--sp5); border-bottom: 1px solid var(--color-divider); }
+    .admin-table th { background: var(--color-surface-2); font-weight: 700; color: var(--color-text-muted); font-size: var(--text-xs); text-transform: uppercase; letter-spacing: 0.05em; }
+    .admin-table tr:last-child td { border-bottom: none; }
+    .admin-table tbody tr:hover { background: color-mix(in oklch, var(--color-surface-2) 40%, transparent); }
+    
+    .badge-likes {
+      background: var(--color-primary-highlight); color: var(--color-primary);
+      padding: 2px var(--sp2); border-radius: var(--radius-full); font-weight: 700; font-size: var(--text-xs);
+    }
+    
+    .admin-empty-state {
+      padding: var(--sp16) var(--sp8); text-align: center; color: var(--color-text-muted);
+      display: flex; flex-direction: column; align-items: center; gap: var(--sp4);
+    }
+    
+    /* Details Dialog */
+    .details-modal {
+      position: fixed; inset: 0; z-index: 400; display: flex; align-items: center; justify-content: center;
+      background: rgba(19, 17, 14, 0.6); backdrop-filter: blur(6px); opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
+    }
+    .details-modal.open { opacity: 1; pointer-events: auto; }
+    .details-card {
+      background: var(--color-surface); border-radius: var(--radius-xl);
+      width: 90%; max-width: 600px; max-height: 80dvh; overflow-y: auto;
+      box-shadow: var(--shadow-lg); border: 1px solid var(--color-border);
+      padding: var(--sp6) var(--sp8); display: flex; flex-direction: column; gap: var(--sp5);
+      transform: scale(0.95); transition: transform 0.3s ease;
+    }
+    .details-modal.open .details-card { transform: scale(1); }
+    
+    .details-section-title {
+      font-size: var(--text-xs); font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--color-primary); border-bottom: 1px solid var(--color-divider);
+      padding-bottom: 4px; margin-bottom: var(--sp2);
+    }
+    .details-info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp3); }
+    .details-info-item { display: flex; flex-direction: column; }
+    .details-info-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-text-faint); font-weight: 700; }
+    .details-info-value { font-size: var(--text-sm); font-weight: 600; color: var(--color-text); }
+    
+    .details-posters-list { display: flex; flex-direction: column; gap: var(--sp2); list-style: none; }
+    .details-poster-item {
+      display: flex; align-items: center; justify-content: space-between; font-size: var(--text-xs);
+      background: var(--color-surface-2); padding: var(--sp2) var(--sp3); border-radius: var(--radius-md);
+      border: 1px solid var(--color-border);
+    }
+    
+    /* Config Panel */
+    .config-panel {
+      background: var(--color-primary-highlight); border: 1px dashed var(--color-primary);
+      border-radius: var(--radius-lg); padding: var(--sp4) var(--sp5);
+      display: flex; flex-direction: column; gap: var(--sp3);
+    }
+    .config-title { font-size: var(--text-sm); font-weight: 700; color: var(--color-primary); display: flex; align-items: center; gap: var(--sp2); }
+    .config-row { display: flex; gap: var(--sp3); align-items: center; }
+    
+    .spinner-icon {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-radius: 50%;
+      border-top-color: #fff;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="logo">
+      <div class="logo-mark">
+        <svg width="28" height="28" viewBox="0 0 30 30" fill="none" aria-label="WallDrop logo">
+          <rect x="2" y="2" width="26" height="26" rx="6" stroke="currentColor" stroke-width="2.5"/>
+          <rect x="7" y="7" width="7" height="10" rx="1.5" fill="currentColor" opacity=".8"/>
+          <rect x="16" y="7" width="7" height="7" rx="1.5" fill="currentColor"/>
+          <rect x="16" y="16" width="7" height="7" rx="1.5" fill="currentColor" opacity=".3"/>
+          <rect x="7" y="19" width="7" height="4" rx="1.5" fill="currentColor" opacity=".3"/>
+        </svg>
+      </div>
+      <span class="logo-text">Wall<span>Drop</span></span>
+    </a>
+    
+    <div class="nav-links">
+      <a href="#posters" class="nav-link" id="navLinkPosters">Browse Gallery</a>
+      <a href="#survey" class="nav-link" id="navLinkSurvey">Submit Feedback</a>
+    </div>
+    
+    <div class="nav-actions">
+      <button class="theme-btn" id="themeToggle" aria-label="Toggle theme">
+        <i data-lucide="sun"></i>
+      </button>
+    </div>
+  </nav>
+
+  <main>
+    
+    <!-- HERO -->
+    <section class="hero">
+      <div>
+        <div class="hero-eyebrow">Interactive Poster Lineup</div>
+        <h1>Aesthetic wall posters. <em>Vetted</em> by you.</h1>
+        <p class="hero-sub">We design gorgeous, high-fidelity wall art sticker posters featuring iconic anime heroes, legendary supercars, cinematic classics, and sports icons. Help us decide what to print next by reviewing your favorites below!</p>
+        <div style="display:flex; gap:var(--sp4); flex-wrap:wrap;">
+          <a href="#posters" class="hero-cta">
+            <i data-lucide="arrow-right"></i>
+            Review Poster Collection
+          </a>
+        </div>
+        <div class="hero-notes">
+          <div class="hero-note">
+            <i data-lucide="check-circle-2" style="width:16px;height:16px;"></i>
+            <span>Preview posters live in realistic virtual room mockups</span>
+          </div>
+          <div class="hero-note">
+            <i data-lucide="check-circle-2" style="width:16px;height:16px;"></i>
+            <span>Takes only 2 minutes · 100% anonymous data validation</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="poster-stack">
+        <div class="ps-card">
+          <img src="assets/porsche_911.jpg" alt="Porsche 911 GT3 RS poster" width="220" height="300" loading="lazy"/>
+        </div>
+        <div class="ps-card">
+          <img src="assets/luffy.jpg" alt="Monkey D. Luffy poster" width="250" height="350" loading="lazy"/>
+          <div class="ps-badge">Aesthetic Choice 🔥</div>
+        </div>
+        <div class="ps-card">
+          <img src="assets/batman.jpg" alt="Batman The Dark Knight poster" width="210" height="290" loading="lazy"/>
+        </div>
+      </div>
+    </section>
+
+    <!-- POSTER GALLERY SECTION -->
+    <section class="section" id="posters" style="background:var(--color-surface-2); border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border);">
+      <div class="sec-wrap-wide">
+        <div class="sec-header">
+          <div class="sec-tag">Step 1 — Rate the Designs</div>
+          <h2 class="sec-title">Trending Aesthetic Lineup</h2>
+          <p class="sec-desc">Vote on the designs you'd buy, test them in different room layouts, and let us know what makes them great.</p>
+        </div>
+
+        <!-- Filter tabs & Search -->
+        <div class="gallery-controls">
+          <div class="filter-tabs" id="filterTabs">
+            <button class="filter-tab active" data-filter="all">All Collection</button>
+            <button class="filter-tab" data-filter="anime">Anime & Manga</button>
+            <button class="filter-tab" data-filter="superheroes">Superheroes</button>
+            <button class="filter-tab" data-filter="cars">Cars & Autos</button>
+            <button class="filter-tab" data-filter="movies">Movies & Pop Culture</button>
+            <button class="filter-tab" data-filter="celebrities">Celebrities & Sports</button>
+          </div>
+          <div class="search-wrapper">
+            <i data-lucide="search" style="width:18px;height:18px;"></i>
+            <input type="text" class="search-input" id="gallerySearch" placeholder="Search posters... (e.g. 'Ronaldo', 'Luffy', 'Batman', 'M4')"/>
+          </div>
+        </div>
+
+        <div class="poster-grid" id="posterGrid">
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: FEEDBACK FORM -->
+    <section class="section" id="survey">
+      <div class="sec-wrap">
+        <div class="sec-header">
+          <div class="sec-tag">Step 2 — Survey Details</div>
+          <h2 class="sec-title">Submit Your Feedback</h2>
+          <p class="sec-desc">Tell us a bit about yourself so we can analyze the survey results. No payment is collected.</p>
+        </div>
+
+        <form class="contact-form-wrap" id="surveyForm" onsubmit="event.preventDefault(); submitForm();">
+          <!-- Web3Forms Access Key: Enter your key here or inside the JavaScript WEB3FORMS_ACCESS_KEY constant -->
+          <input type="hidden" id="web3AccessKey" value="YOUR_ACCESS_KEY_HERE">
+          <div class="cf-header">
+            <div class="cf-header-tag">WallDrop Art Review</div>
+            <h2>Get early access + 20% off when we launch</h2>
+            <p>We'll notify you on WhatsApp or Email when the designs you liked are printed. Pre-voters get a 20% launch discount!</p>
+          </div>
+          
+          <div class="cf-body" id="cfBody">
+            
+            <!-- Dynamic review details summary -->
+            <div class="feedback-live-summary">
+              <div class="summary-heading">
+                <i data-lucide="align-left" style="width:16px;height:16px;"></i>
+                <span>Your Poster Review Summary</span>
+              </div>
+              <div id="liveSummaryEmpty" class="summary-empty-text">No votes logged yet. Mark posters as "Yes, love it" or "Not for me" above to build your review list.</div>
+              <ul class="summary-list" id="liveSummaryList">
+                <!-- Javascript populated -->
+              </ul>
+            </div>
+            
+            <div class="cf-grid">
+              <div class="form-group">
+                <label class="form-label" for="fname">Full Name <span class="req">*</span></label>
+                <input class="form-input" type="text" id="fname" placeholder="Enter your name" required/>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="phone">Phone / WhatsApp <span class="req">*</span></label>
+                <input class="form-input" type="tel" id="phone" placeholder="+91 98765 43210" required/>
+                <span class="form-hint">Only used to notify you of launch updates, no spam</span>
+              </div>
+              <div class="form-group cf-full">
+                <label class="form-label" for="email">Email Address</label>
+                <input class="form-input" type="email" id="email" placeholder="yourname@email.com"/>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="city">City / District <span class="req">*</span></label>
+                <select class="form-select" id="city" required>
+                  <option value="">Select your city...</option>
+                  <option>Chennai</option>
+                  <option>Coimbatore</option>
+                  <option>Madurai</option>
+                  <option>Trichy</option>
+                  <option>Salem</option>
+                  <option>Bangalore</option>
+                  <option>Mumbai</option>
+                  <option>Delhi</option>
+                  <option>Hyderabad</option>
+                  <option>Pune</option>
+                  <option>Other India</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="ageGroup">Age Group</label>
+                <select class="form-select" id="ageGroup">
+                  <option value="">Select age range...</option>
+                  <option>Under 18</option>
+                  <option>18–24</option>
+                  <option>25–34</option>
+                  <option>35–44</option>
+                  <option>45+</option>
+                </select>
+              </div>
+
+              <!-- Referral channel selection -->
+              <div class="form-group cf-full">
+                <label class="form-label">Where did you find us?</label>
+                <div class="source-grid" id="sourceRow">
+                  <button type="button" class="source-chip" onclick="setSource(this, 'Instagram')">📸 Instagram</button>
+                  <button type="button" class="source-chip" onclick="setSource(this, 'WhatsApp')">💬 WhatsApp</button>
+                  <button type="button" class="source-chip" onclick="setSource(this, 'Facebook')">📘 Facebook</button>
+                  <button type="button" class="source-chip" onclick="setSource(this, 'Friend')">🤝 Friend</button>
+                  <button type="button" class="source-chip" onclick="setSource(this, 'Google')">🔍 Google</button>
+                  <button type="button" class="source-chip" onclick="setSource(this, 'Other')">Other</button>
+                </div>
+              </div>
+            </div>
+
+            <div style="border-top: 1px solid var(--color-divider); padding-top: var(--sp4); display:flex; flex-direction:column; gap:var(--sp4);">
+              
+              <!-- Word of Mouth recommendation scale -->
+              <div class="form-group">
+                <label class="form-label">How likely are you to recommend WallDrop to a friend?</label>
+                <div class="source-grid" id="womRow">
+                  <button type="button" class="source-chip" style="border-radius:var(--radius-md);" onclick="setWOM(this, 'Definitely')">🌟 Definitely</button>
+                  <button type="button" class="source-chip" style="border-radius:var(--radius-md);" onclick="setWOM(this, 'Probably')">👍 Probably</button>
+                  <button type="button" class="source-chip" style="border-radius:var(--radius-md);" onclick="setWOM(this, 'Not sure')">🤷 Not sure</button>
+                  <button type="button" class="source-chip" style="border-radius:var(--radius-md);" onclick="setWOM(this, 'No')">👎 No</button>
+                </div>
+              </div>
+
+              <!-- Custom theme requests -->
+              <div class="form-group">
+                <label class="form-label" for="customRequest">Describe a custom theme or print you'd love to see:</label>
+                <textarea class="form-textarea" id="customRequest" placeholder="e.g. vintage Tamil movie poster art, minimalist calligraphy, dark aesthetic space landscapes..."></textarea>
+                <span class="form-hint">We frequently add popular community design requests to the lineup!</span>
+              </div>
+            </div>
+
+            <!-- Submit action -->
+            <div class="submit-row">
+              <div class="submit-note">We value your privacy. Your answers will only be used to shape our upcoming collections.</div>
+              <button type="submit" class="btn-submit">
+                <i data-lucide="send" style="width:16px;height:16px;"></i>
+                Submit Poster Review
+              </button>
+            </div>
+          </div>
+
+          <!-- SUCCESS DRAWER -->
+          <div class="cf-success" id="cfSuccess">
+            <div class="success-ring">
+              <i data-lucide="check-circle" style="width:36px;height:36px;"></i>
+            </div>
+            <h2 class="success-title">Review Logged! Thank You 🎉</h2>
+            <p class="success-sub">Your feedback has been successfully captured. It helps us figure out which designs to print first. We've locked in your 20% discount!</p>
+            <div class="success-card">
+              <div class="sc-row"><span class="sc-lbl">Total Posters Reviewed</span><span class="sc-val" id="sc-total">—</span></div>
+              <div class="sc-row"><span class="sc-lbl">Posters Liked</span><span class="sc-val" id="sc-likes">—</span></div>
+              <div class="sc-row"><span class="sc-lbl">Launch Discount Status</span><span class="sc-val" style="color:var(--color-success);" id="sc-discount">✅ 20% Off Active</span></div>
+              <div class="sc-row"><span class="sc-lbl">Custom Print Request</span><span class="sc-val" id="sc-custom">—</span></div>
+            </div>
+            <a href="#posters" style="font-size:var(--text-sm); color:var(--color-text-muted); text-decoration:none;" onclick="resetFormState()">
+              <i data-lucide="arrow-left" style="width:14px;height:14px; display:inline; vertical-align:middle;"></i> Back to posters
+            </a>
+          </div>
+          
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="foot-inner">
+      <div class="foot-brand">Wall<span>Drop</span> — Curated Wall Art</div>
+      <div class="foot-note">© 2026 WallDrop. Collecting reviews for print pre-validation.</div>
+    </div>
+  </footer>
+
+  <!-- STICKY PROGRESS FLOATER -->
+  <div class="progress-banner" id="progressBanner">
+    <div class="progress-info">
+      <div class="progress-title-text">
+        <i data-lucide="award" style="width:18px;height:18px; color:var(--color-primary);"></i>
+        <span>Review Progress: <strong id="progCount">0/16</strong></span>
+      </div>
+      <div class="progress-bar-container">
+        <div class="progress-bar-fill" id="progBarFill"></div>
+      </div>
+      <div class="progress-meta-text" id="progSummaryText">Vote on designs to complete your survey.</div>
+    </div>
+    <a href="#survey" class="progress-action-btn" id="finishScrollBtn">
+      <span>Finish Review</span>
+      <i data-lucide="chevron-down" style="width:14px;height:14px;"></i>
+    </a>
+  </div>
+
+  <!-- INTERACTIVE ROOM CUSTOMIZER MODAL BACKDROP -->
+  <div class="customizer-backdrop" id="customizerModal">
+    <div class="customizer-window">
+      
+      <!-- Virtual Room Mockup (Left) -->
+      <div class="customizer-view" id="mockupView">
+        <div class="customizer-wall">
+          <div class="virtual-frame v-size-a2 v-frame-black" id="virtualFrame">
+            <img src="assets/luffy.jpg" alt="Virtual Preview" id="virtualImage"/>
+          </div>
+          <!-- Room furniture overlay -->
+          <div class="virtual-furniture room-living" id="virtualFurniture"></div>
+        </div>
+      </div>
+      
+      <!-- Control Panel Sidebar (Right) -->
+      <div class="customizer-sidebar">
+        <div class="customizer-header">
+          <div class="customizer-title-wrap">
+            <h3 class="poster-name" style="font-size: var(--text-lg);" id="customizerPosterName">Warm Matisse Cutout</h3>
+            <span class="drawer-label" id="customizerCategory">Exhibition Art</span>
+          </div>
+          <button class="customizer-close" onclick="closeCustomizer()" aria-label="Close customizer">
+            <i data-lucide="x" style="width:18px;height:18px;"></i>
+          </button>
+        </div>
+        
+        <!-- Setting: Room Backdrop -->
+        <div class="setting-group">
+          <span class="setting-title">Select Room Layout</span>
+          <div class="toggle-row">
+            <button class="toggle-btn selected" id="btnRoomLiving" onclick="setRoomFurniture('living')">Living Room</button>
+            <button class="toggle-btn" id="btnRoomBed" onclick="setRoomFurniture('bed')">Bedroom</button>
+            <button class="toggle-btn" id="btnRoomOffice" onclick="setRoomFurniture('office')">Study / Office</button>
+          </div>
+        </div>
+        
+        <!-- Setting: Wall Color -->
+        <div class="setting-group">
+          <span class="setting-title">Wall Background Color</span>
+          <div class="swatches-row">
+            <button class="swatch-btn selected" style="--swatch-color:#f4ede1;" onclick="setRoomWallColor('#f4ede1', this)"></button>
+            <button class="swatch-btn" style="--swatch-color:#d7e0d5;" onclick="setRoomWallColor('#d7e0d5', this)"></button>
+            <button class="swatch-btn" style="--swatch-color:#dfd6c6;" onclick="setRoomWallColor('#dfd6c6', this)"></button>
+            <button class="swatch-btn" style="--swatch-color:#e4ccb1;" onclick="setRoomWallColor('#e4ccb1', this)"></button>
+            <button class="swatch-btn" style="--swatch-color:#2a2b2e;" onclick="setRoomWallColor('#2a2b2e', this)"></button>
+          </div>
+        </div>
+
+        <!-- Setting: Frame Style -->
+        <div class="setting-group">
+          <span class="setting-title">Frame Material</span>
+          <div class="toggle-row">
+            <button class="toggle-btn selected" id="btnFrameBlack" onclick="setRoomFrame('black')">Modern Black</button>
+            <button class="toggle-btn" id="btnFrameOak" onclick="setRoomFrame('oak')">Natural Oak</button>
+            <button class="toggle-btn" id="btnFrameWalnut" onclick="setRoomFrame('walnut')">Classic Walnut</button>
+            <button class="toggle-btn" id="btnFrameNone" onclick="setRoomFrame('none')">Unframed</button>
+          </div>
+        </div>
+        
+        <!-- Setting: Size scale -->
+        <div class="setting-group">
+          <span class="setting-title">Visual Poster Size</span>
+          <div class="toggle-row">
+            <button class="toggle-btn" id="btnSizeA3" onclick="setRoomSize('a3')">A3 (Medium)</button>
+            <button class="toggle-btn selected" id="btnSizeA2" onclick="setRoomSize('a2')">A2 (Large)</button>
+            <button class="toggle-btn" id="btnSizeA1" onclick="setRoomSize('a1')">A1 (Huge Scale)</button>
+          </div>
+        </div>
+        
+        <!-- Integrated voting box -->
+        <div class="modal-vote-box">
+          <div class="drawer-label" style="margin-bottom:0;">Your Review for this design</div>
+          <div class="buy-toggle" style="margin-bottom:0;">
+            <button class="buy-btn yes" id="mYesBtn" onclick="modalSetVote('yes')">
+              <i data-lucide="heart" style="width:14px;height:14px; fill:currentColor;"></i> Hang on my wall
+            </button>
+            <button class="buy-btn no" id="mNoBtn" onclick="modalSetVote('no')">
+              <i data-lucide="x" style="width:14px;height:14px;"></i> Not my style
+            </button>
+          </div>
+          
+          <div id="modalSubFeedback" style="display:none; flex-direction:column; gap:var(--sp2);">
+            <div class="drawer-label" style="margin-top:var(--sp1)">Preferred Print Material:</div>
+            <div class="survey-options-grid" id="modalFinishGrid">
+              <button class="opt-btn" onclick="modalSetDetail('finish', 'Premium Matte', this)">Premium Matte</button>
+              <button class="opt-btn" onclick="modalSetDetail('finish', 'High Gloss', this)">High Gloss</button>
+              <button class="opt-btn" onclick="modalSetDetail('finish', 'Canvas Fabric', this)">Canvas Fabric</button>
+              <button class="opt-btn" onclick="modalSetDetail('finish', 'Peel & Stick', this)">Peel & Stick</button>
+            </div>
+          </div>
+        </div>
+        
+        <button class="hero-cta" style="margin-top:auto; padding:var(--sp3) var(--sp4); font-size:var(--text-xs); justify-content:center;" onclick="closeCustomizer()">
+          Confirm and Return to Gallery
+        </button>
+      </div>
+      
+    </div>
+  </div>
+
+  <!-- Floating Admin Trigger Button -->
+  <button class="admin-float-btn" id="adminFloatBtn" onclick="openAdminDashboard()" aria-label="Open Admin Dashboard">
+    <i data-lucide="shield-check"></i>
+  </button>
+
+  <!-- ADMIN DASHBOARD MODAL -->
+  <div class="admin-modal-backdrop" id="adminModal">
+    <div class="admin-dashboard">
+      <div class="admin-header">
+        <div class="admin-title">
+          <i data-lucide="shield" style="color:var(--color-primary);"></i>
+          <span>WallDrop Survey — Admin Panel</span>
+        </div>
+        <button class="admin-close" onclick="closeAdminDashboard()" aria-label="Close dashboard">
+          <i data-lucide="x" style="width:18px;height:18px;"></i>
+        </button>
+      </div>
+      
+      <div class="admin-content">
+        <!-- Configuration Card -->
+        <div class="config-panel">
+          <div class="config-title">
+            <i data-lucide="mail" style="width:18px;height:18px;"></i>
+            <span>Email Delivery Settings (Web3Forms)</span>
+          </div>
+          <p style="font-size:var(--text-xs); color:var(--color-text-muted); line-height:1.4; margin-bottom: 8px;">
+            To get reviews sent to your email instantly, enter your <strong>Web3Forms Access Key</strong> below. 
+            You can get a free key instantly by entering your email at <a href="https://web3forms.com" target="_blank" style="color:var(--color-primary); font-weight:700;">web3forms.com</a>.
+          </p>
+          <div class="config-row">
+            <input class="form-input" type="text" id="adminWeb3Key" placeholder="e.g. 12345678-abcd-1234-abcd-123456789abc" style="flex:1; padding:var(--sp2) var(--sp3); font-size:var(--text-xs); background:var(--color-surface);" />
+            <button class="admin-btn primary" onclick="saveWeb3Key()" style="border-radius:var(--radius-md); padding:var(--sp2) var(--sp4); white-space:nowrap;">Save Key</button>
+          </div>
+        </div>
+        
+        <!-- Stats Section -->
+        <div class="admin-stats-grid">
+          <div class="stat-card">
+            <span class="stat-card-title">Total Reviews Logged</span>
+            <span class="stat-card-val" id="statTotalSub">0</span>
+            <span class="stat-card-desc">Total forms submitted</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-card-title">Net Likes</span>
+            <span class="stat-card-val" id="statTotalLikes">0</span>
+            <span class="stat-card-desc">Posters marked as 'Would buy'</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-card-title">Top Poster Design</span>
+            <span class="stat-card-val" id="statTopPoster" style="font-size:var(--text-sm); line-height:1.2; padding-top:4px;">None</span>
+            <span class="stat-card-desc" id="statTopPosterVotes">0 votes</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-card-title">Top City</span>
+            <span class="stat-card-val" id="statTopCity">None</span>
+            <span class="stat-card-desc" id="statTopCityCount">0 submissions</span>
+          </div>
+        </div>
+        
+        <!-- Actions Row -->
+        <div class="admin-actions-row">
+          <div class="admin-search-wrapper">
+            <i data-lucide="search" style="width:14px;height:14px;"></i>
+            <input type="text" class="admin-search-input" id="adminSearchInput" oninput="renderAdminTable()" placeholder="Search by name, phone, email, city..." />
+          </div>
+          
+          <div class="admin-btn-group">
+            <button class="admin-btn" onclick="exportSubmissionsCSV()">
+              <i data-lucide="download" style="width:14px;height:14px;"></i>
+              Export CSV
+            </button>
+            <button class="admin-btn danger" onclick="clearAllSubmissions()">
+              <i data-lucide="trash-2" style="width:14px;height:14px;"></i>
+              Clear All
+            </button>
+          </div>
+        </div>
+        
+        <!-- Submissions Table -->
+        <div class="table-container">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Date / Time</th>
+                <th>Name</th>
+                <th>Contact info</th>
+                <th>City / District</th>
+                <th>Likes Count</th>
+                <th style="text-align:right;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminTableBody">
+              <!-- JS populated -->
+            </tbody>
+          </table>
+          <div id="adminEmptyState" class="admin-empty-state" style="display:none;">
+            <i data-lucide="inbox" style="width:48px;height:48px; color:var(--color-text-faint);"></i>
+            <p>No feedback submissions found yet.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUBMISSION DETAILS DIALOG -->
+  <div class="details-modal" id="detailsModal">
+    <div class="details-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--color-divider); padding-bottom:var(--sp2);">
+        <h3 style="font-family:var(--font-display); font-size:var(--text-lg);" id="detSubName">Customer Details</h3>
+        <button class="customizer-close" onclick="closeDetailsModal()" aria-label="Close details" style="width: 32px; height: 32px;">
+          <i data-lucide="x" style="width:16px;height:16px;"></i>
+        </button>
+      </div>
+      
+      <div style="display:flex; flex-direction:column; gap: var(--sp4);">
+        <div>
+          <div class="details-section-title">Personal Information</div>
+          <div class="details-info-grid">
+            <div class="details-info-item">
+              <span class="details-info-label">Full Name</span>
+              <span class="details-info-value" id="detName">—</span>
+            </div>
+            <div class="details-info-item">
+              <span class="details-info-label">Phone / WhatsApp</span>
+              <span class="details-info-value" id="detPhone">—</span>
+            </div>
+            <div class="details-info-item">
+              <span class="details-info-label">Email Address</span>
+              <span class="details-info-value" id="detEmail">—</span>
+            </div>
+            <div class="details-info-item">
+              <span class="details-info-label">City / District</span>
+              <span class="details-info-value" id="detCity">—</span>
+            </div>
+            <div class="details-info-item">
+              <span class="details-info-label">Age Group</span>
+              <span class="details-info-value" id="detAge">—</span>
+            </div>
+            <div class="details-info-item">
+              <span class="details-info-label">Source / Referral</span>
+              <span class="details-info-value" id="detSource">—</span>
+            </div>
+            <div class="details-info-item" style="grid-column: 1 / -1;">
+              <span class="details-info-label">Recommendation Likelihood</span>
+              <span class="details-info-value" id="detRecommend">—</span>
+            </div>
+          </div>
+        </div>
+        
+        <div>
+          <div class="details-section-title">Posters Liked ("Hang on my wall")</div>
+          <ul class="details-posters-list" id="detLikedList">
+            <!-- JS populated -->
+          </ul>
+        </div>
+
+        <div>
+          <div class="details-section-title">Posters Disliked ("Not my style")</div>
+          <div style="font-size:var(--text-xs); color:var(--color-text-muted); display:flex; flex-wrap:wrap; gap:6px;" id="detDislikedContainer">
+            <!-- JS populated -->
+          </div>
+        </div>
+        
+        <div>
+          <div class="details-section-title">Custom Design Request</div>
+          <p style="font-size:var(--text-xs); background:var(--color-surface-2); padding:var(--sp3); border-radius:var(--radius-md); border:1px solid var(--color-border); white-space:pre-wrap; line-height:1.5;" id="detCustomReq">
+            —
+          </p>
+        </div>
+      </div>
+      
+      <button class="hero-cta" style="padding:var(--sp3) var(--sp4); font-size:var(--text-xs); justify-content:center; margin-top:var(--sp2);" onclick="closeDetailsModal()">
+        Close Details
+      </button>
+    </div>
+  </div>
+
+  <!-- External Configuration (Ignored by Git for security) -->
+  <script src="config.js"></script>
+
+  <script>
+    // ── SURVEY SYSTEM STATE ──
+    const posterData = {
+      1: {
+        name: "BMW M4 Competition",
+        image: "assets/bmw_m4.jpg",
+        category: "Cars & Autos",
+        category_code: "cars",
+        vote: "",
+        price: "",
+        placement: "",
+        keywords: "automotive bmw m4 competition car sports performance speed luxury track",
+        description: "Sleek 4K digital poster of the BMW M4 Competition in a dramatic dark setting, highlighting its signature grill and aggressive stance.",
+        tagColor: "#c2591a",
+        tagText: "Automotive Art",
+        sizes: ["A3 (30×42cm)", "A2 (42×59cm)", "A1 (59×84cm)"]
+      },
+      2: {
+        name: "Mercedes AMG GT",
+        image: "assets/mercedes_amg.jpg",
+        category: "Cars & Autos",
+        category_code: "cars",
+        vote: "",
+        price: "",
+        placement: "",
+        keywords: "automotive mercedes amg gt black series sports car track supercar luxury",
+        description: "High-octane graphic print featuring the track-ready Mercedes AMG GT Black Series in a premium matte finish. Adds speed to any office.",
+        tagColor: "#38332b",
+        tagText: "Track Beast",
+        sizes: ["A3 (30×42cm)", "A2 (42×59cm)", "A1 (59×84cm)"]
+      },
+      3: {
+        name: "Porsche 911 GT3 RS",
+        image: "assets/porsche_911.jpg",
+        category: "Cars & Autos",
+        category_code: "cars",
+        vote: "",
+        price: "",
+        placement: "",
+        keywords: "automotive porsche 911 gt3 rs sports car supercar german speed track aerodynamics",
+        description: "A stunning minimalist profile design of the legendary Porsche 911 GT3 RS with iconic aerodynamics. A must-have centerpiece.",
+        tagColor: "#c21a1a",
+        tagText: "GT3 RS",
+        sizes: ["A3 (30×42cm)", "A2 (42×59cm)", "A1 (59×84cm)"]
+      },
+      4: {
+        name: "Monkey D. Luffy (Gear 5)",
+        image: "assets/luffy.jpg",
+        category: "Anime & Manga",
+        category_code: "anime",
+        vote: "",
+        price: "",
+        placement: "",
+        keywords: "anime manga one piece monkey d luffy pirate gear 5 joyboy warrior sun god",
+        description: "Captivating high-quality illustration of Monkey D. Luffy, capturing his energetic smile and sun god gear transformation.",
+        tagColor: "#d48b29",
+        tagText: "One Piece",
+        sizes: ["A3 (30×42cm)", "A2 (42×59cm)", "Custom"]
+      },
+      5: {
+        name: "Inosuke Hashibira",
+        image: "assets/inosuke.jpg",
+        category: "Anime & Manga",
+        category_code: "anime",
+        vote: "",
+        price: "",
+        placement: "",
+        keywords: "anime manga demon slayer inosuke hashibira beast breathing boar mask warrior combat slayer",
+        description: "Action-packed, high-contrast poster of Inosuke Hashibira with dual serrated swords and boar mask. Lends a dynamic vibe.",
+        tagColor: "#2972d4",
+        tagText: "Demon Slayer",
+        sizes: ["A3 (30×42cm)", "A2 (42×59cm)", "Custom"]
+      },
+      6: {
+        name: "Itachi Uchiha",
+        image: "assets/itachi.jpg",
+        category: "Anime & Manga",
+        category_code: "anime",
+        vote: "",
+        price: "",
+        placement: "",
+        keywords: "anime manga naruto shippuden itachi uchiha sharingan akatsuki ninja shinobi red clouds crows moon",
+        description: "Nostalgic silhouette poster of Itachi Uchiha with glowing Mangekyou Sharingan against a crescent moon and red Akatsuki crows.",
+        tagColor: "#b73225",
+        tagText: "Naruto",
+        sizes: ["A3 (30×42cm)", "A2 (42×59cm)", "Custom"]
+      },
+      7: {
+        name: "Toji Fushiguro",
+        image: "assets/toji.jpg",
+        category: "Anime & Manga",
+        category_code: "anime",
+        vote: "",
+        price: "",
+        placement: "",
+        keywords: "anime manga jujutsu kaisen toji fushiguro sorcerer killer cursed energy strength dark martial",
+        description: "Striking minimalist character print of the Sorcerer Killer Toji Fushiguro in Jujutsu Kaisen. Lends a cool, powerful aesthetic.",
+        tagColor: "#605c56",
+        tagText: "Jujutsu Kaisen",
+        sizes: ["A3 (30×42cm)", "A2 (42×59cm)", "Custom"]
+      },
+      8: {
+        name: "Thor — God of Thunder",
+        image: "assets/thor.jpg",
+        category: "Superheroes",
+        category_code: "superheroes",
+        vote: "",
+        price: "",
+        placement: "",
+        keywords: "superheroes marvel comics thor odinson avengers god of thunder lightning mjolnir cosmic asgard",
+        description: "Cinematic, electrifying wallpaper poster showing Thor raising Mjolnir amidst blue lightning and dark thunderclouds.",
+        tagColor: "#2e6930",
+        tagText: "Marvel Comics",
+        sizes: ["A3 (30×42cm)", "A2 (42×59cm)", "A1 (59×84cm)"]
+      },
+      9: {
+        name: "Iron Man & Spider-Man",
+        image: "assets/ironman_spiderman.jpg",
+        category: "Superheroes",
+        category_code: "superheroes",
+        vote: "",
+        price: "",
+        placement: "",
+        keywords: "superheroes marvel comics iron man tony stark spiderman peter parker avengers mentorship tech city skyline",
+        description: "Heartwarming team-up illustration of Iron Man soaring alongside Spider-Man against the New York skyline.",
+        tagColor: "#b83c00",
+        tagText: "Superhero Team",
+        sizes: ["A3 (30×42cm)", "A2 (42×59cm)", "A1 (59×84cm)"]
+      },
+      10: {
+        name: "Batman — The Dark Knight",
+        image: "assets/batman.jpg",
+        category: "Superheroes",
+        category_code: "superheroes",
+        vote: "",
+        price: "",
+        placement: "",
+        keywords: "superheroes dc comics batman bruce wayne dark knight gotham city shadow vigilante bat symbol rooftops",
+        description: "Mood-filled illustration of the Caped Crusader looking out over the rain-swept gothic rooftops of Gotham City.",
+        tagColor: "#1a1a1a",
+        tagText: "Dark Knight",
+        sizes: ["A3 (30×42cm)", "A2 (42×59cm)", "A1 (59×84cm)"]
+      },
+      11: {
+        name: "Walter White — Heisenberg",
+        image: "assets/walter_white.jpg",
+        category: "Movies & Pop Culture",
+        category_code: "movies",
+        vote: "",
+        price: "",
+        placement: "",
+        keywords: "movies tv show breaking bad walter white heisenberg chemistry hat glasses dark crime tv drama tv legend",
+        description: "High-fidelity character poster of the legendary Heisenberg Walter White from modern television history with dramatic shading.",
+        tagColor: "#8c7355",
+        tagText: "TV Legend",
+        sizes: ["A3 (30×42cm)", "A2 (42×59cm)", "Custom"]
+      },
+      12: {
+        name: "Captain Jack Sparrow",
+        image: "assets/jack_sparrow.jpg",
+        category: "Movies & Pop Culture",
+        category_code: "movies",
+        vote: "",
+        price: "",
+        placement: "",
+        keywords: "movies pirates of the caribbean jack sparrow captain disney adventure ocean pirate ship compass pirate bandana",
+        description: "Charismatic graphic portrait of Captain Jack Sparrow with his signature bandana, dreadlocks, and pirate details.",
+        tagColor: "#a3672a",
+        tagText: "Movie Icon",
+        sizes: ["A3 (30×42cm)", "A2 (42×59cm)", "Custom"]
+      },
+      13: {
+        name: "Macha Méril — Cinema Classic",
+        image: "assets/macha_meril.jpg",
+        category: "Movies & Pop Culture",
+        category_code: "movies",
+        vote: "",
+        price: "",
+        placement: "",
+        keywords: "movies cinema french new wave macha meril feminist classic vintage film art black and white retro new wave",
+        description: "Retro black-and-white cinematic print capturing Macha Méril in a classic New Wave cinema scene. Adds retro charm.",
+        tagColor: "#4f6154",
+        tagText: "French Cinema",
+        sizes: ["A3 (30×42cm)", "A2 (42×59cm)", "Custom"]
+      },
+      14: {
+        name: "Thalapathy Vijay",
+        image: "assets/actor_vijay.jpg",
+        category: "Celebrities & Sports",
+        category_code: "celebrities",
+        vote: "",
+        price: "",
+        placement: "",
+        keywords: "celebrities sports movies kollywood actor vijay thalapathy indian cinema hero birthday print fan art portrait",
+        description: "Vibrant fan art poster celebrating the charismatic Kollywood superstar Thalapathy Vijay. A lively and colorful print.",
+        tagColor: "#bf832c",
+        tagText: "Indian Cinema",
+        sizes: ["A3 (30×42cm)", "A2 (42×59cm)", "A1 (59×84cm)"]
+      },
+      15: {
+        name: "Cristiano Ronaldo (CR7)",
+        image: "assets/cr7.jpg",
+        category: "Celebrities & Sports",
+        category_code: "celebrities",
+        vote: "",
+        price: "",
+        placement: "",
+        keywords: "celebrities sports football soccer cristiano ronaldo cr7 legend real madrid portugal al nassr goals pitch stadium motivation",
+        description: "High-energy action poster showing the legendary Cristiano Ronaldo celebrating his iconic goal. Adds motivation to workout zones.",
+        tagColor: "#295ed4",
+        tagText: "CR7 Legend",
+        sizes: ["A3 (30×42cm)", "A2 (42×59cm)", "A1 (59×84cm)"]
+      },
+      16: {
+        name: "The Weeknd — Starboy",
+        image: "assets/the_weeknd.jpg",
+        category: "Celebrities & Sports",
+        category_code: "celebrities",
+        vote: "",
+        price: "",
+        placement: "",
+        keywords: "celebrities sports music singer the weeknd abel tesfaye starboy after hours synthwave pop aesthetic neon lights purple",
+        description: "Sleek retro-synthwave inspired poster of The Weeknd, featuring vibrant purple and pink neon lighting. Perfect for music studios.",
+        tagColor: "#7c2e8a",
+        tagText: "Pop Icon",
+        sizes: ["A3 (30×42cm)", "A2 (42×59cm)", "A1 (59×84cm)"]
+      }
+    };
+
+    // Convert price to finish dynamically to avoid verbose edits
+    Object.values(posterData).forEach(item => {
+      item.finish = "";
+      delete item.price;
+    });
+
+    // Function to render posters dynamically
+    function renderPosters() {
+      const posterGrid = document.getElementById('posterGrid');
+      posterGrid.innerHTML = "";
+      Object.entries(posterData).forEach(([id, data]) => {
+        const sizeChipsHtml = data.sizes.map(sz => `<span class="size-chip">${sz}</span>`).join('');
+        const cardHtml = `
+          <article class="poster-card" data-id="${id}" data-category="${data.category_code}" data-keywords="${data.keywords}">
+            <div class="poster-img-wrap">
+              <span class="poster-number">${String(id).padStart(2, '0')}</span>
+              <span class="poster-tag-pill" style="background:${data.tagColor};">${data.tagText}</span>
+              <img src="${data.image}" alt="${data.name} poster" width="600" height="800" loading="lazy"/>
+              <button class="img-preview-trigger" onclick="openCustomizer(${id})">
+                <i data-lucide="layout" style="width:14px;height:14px;"></i> Preview in Room
+              </button>
+            </div>
+            <div class="poster-body">
+              <div class="poster-name">${data.name}</div>
+              <p class="poster-desc">${data.description}</p>
+              
+              <!-- Size Chips -->
+              <div class="poster-size-row">
+                ${sizeChipsHtml}
+              </div>
+
+              <div class="vote-question">Would you buy this?</div>
+              <div class="buy-toggle">
+                <button class="buy-btn yes" onclick="setVote(${id}, 'yes', this)">
+                  <i data-lucide="check" style="width:14px;height:14px;"></i> Yes, I'd buy it
+                </button>
+                <button class="buy-btn no" onclick="setVote(${id}, 'no', this)">
+                  <i data-lucide="x" style="width:14px;height:14px;"></i> Not for me
+                </button>
+              </div>
+              
+              <!-- Review Drawer -->
+              <div class="review-details-drawer" id="drawer${id}">
+                <div class="drawer-inner">
+                  <div class="drawer-label">Preferred Print Material</div>
+                  <div class="survey-options-grid" id="finishGrid${id}">
+                    <button class="opt-btn" onclick="setCardDetail(${id}, 'finish', 'Premium Matte', this)">Premium Matte</button>
+                    <button class="opt-btn" onclick="setCardDetail(${id}, 'finish', 'High Gloss', this)">High Gloss</button>
+                    <button class="opt-btn" onclick="setCardDetail(${id}, 'finish', 'Canvas Fabric', this)">Canvas Fabric</button>
+                    <button class="opt-btn" onclick="setCardDetail(${id}, 'finish', 'Peel & Stick', this)">Peel & Stick</button>
+                  </div>
+                  
+                  <div class="drawer-label">Where would you hang it?</div>
+                  <div class="survey-options-grid" id="placementGrid${id}">
+                    <button class="opt-btn" onclick="setCardDetail(${id}, 'placement', 'Living Room', this)">Living Room</button>
+                    <button class="opt-btn" onclick="setCardDetail(${id}, 'placement', 'Bedroom', this)">Bedroom</button>
+                    <button class="opt-btn" onclick="setCardDetail(${id}, 'placement', 'Office', this)">Office / Study</button>
+                    <button class="opt-btn" onclick="setCardDetail(${id}, 'placement', 'Cafe / Shop', this)">Cafe / Shop</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+        posterGrid.insertAdjacentHTML('beforeend', cardHtml);
+      });
+      lucide.createIcons();
+    }
+
+    // Render initially on script execution
+    renderPosters();
+
+    // Theme toggler logic
+    const themeBtn = document.getElementById('themeToggle');
+    const docHtml = document.documentElement;
+    
+    // Check local preferences
+    let currentTheme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    docHtml.setAttribute('data-theme', currentTheme);
+    updateThemeIcon(currentTheme);
+    
+    themeBtn.addEventListener('click', () => {
+      let targetTheme = docHtml.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      docHtml.setAttribute('data-theme', targetTheme);
+      localStorage.setItem('theme', targetTheme);
+      updateThemeIcon(targetTheme);
+    });
+    
+    function updateThemeIcon(theme) {
+      if (theme === 'dark') {
+        themeBtn.innerHTML = '<i data-lucide="moon"></i>';
+      } else {
+        themeBtn.innerHTML = '<i data-lucide="sun"></i>';
+      }
+      lucide.createIcons();
+    }
+
+    let sourceSelection = "";
+    let womSelection = "";
+    let activeCustomizerPosterId = null;
+
+    // ── SEARCH & FILTER TABS LOGIC ──
+    const filterTabs = document.getElementById('filterTabs');
+    const searchInput = document.getElementById('gallerySearch');
+    const posterGrid = document.getElementById('posterGrid');
+    
+    filterTabs.addEventListener('click', (e) => {
+      if (!e.target.classList.contains('filter-tab')) return;
+      
+      // Update active tab style
+      filterTabs.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+      e.target.classList.add('active');
+      
+      applyFilters();
+    });
+    
+    searchInput.addEventListener('input', applyFilters);
+    
+    function applyFilters() {
+      const activeFilter = filterTabs.querySelector('.filter-tab.active').getAttribute('data-filter');
+      const searchQuery = searchInput.value.toLowerCase().trim();
+      const cards = posterGrid.querySelectorAll('.poster-card');
+      
+      cards.forEach(card => {
+        const id = card.getAttribute('data-id');
+        const category = card.getAttribute('data-category');
+        const keywords = card.getAttribute('data-keywords').toLowerCase();
+        const posterName = posterData[id].name.toLowerCase();
+        
+        const matchesFilter = (activeFilter === 'all' || category === activeFilter);
+        const matchesSearch = (!searchQuery || keywords.includes(searchQuery) || posterName.includes(searchQuery));
+        
+        if (matchesFilter && matchesSearch) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    // ── VOTE LOGIC (CARD OR CUSTOMIZER SYNCED) ──
+    function setVote(id, voteVal, element) {
+      const card = document.querySelector(`.poster-card[data-id="${id}"]`);
+      const yesBtn = card.querySelector('.buy-btn.yes');
+      const noBtn = card.querySelector('.buy-btn.no');
+      
+      // Clear selection
+      yesBtn.classList.remove('selected');
+      noBtn.classList.remove('selected');
+      
+      // Toggle value
+      if (posterData[id].vote === voteVal) {
+        posterData[id].vote = "";
+        toggleDrawer(id, false);
+      } else {
+        posterData[id].vote = voteVal;
+        if (voteVal === 'yes') {
+          yesBtn.classList.add('selected');
+          toggleDrawer(id, true);
+        } else {
+          noBtn.classList.add('selected');
+          toggleDrawer(id, false);
+          // Clear sub preferences if saying no
+          posterData[id].finish = "";
+          posterData[id].placement = "";
+          clearSubOptions(id);
+        }
+      }
+      
+      updateSummaryAndProgress();
+    }
+    
+    function toggleDrawer(id, show) {
+      const drawer = document.getElementById(`drawer${id}`);
+      if (!drawer) return;
+      if (show) {
+        drawer.classList.add('visible');
+      } else {
+        drawer.classList.remove('visible');
+      }
+    }
+    
+    function clearSubOptions(id) {
+      // Clear card sub-option button highlights
+      document.querySelectorAll(`#finishGrid${id} .opt-btn`).forEach(b => b.classList.remove('selected'));
+      document.querySelectorAll(`#placementGrid${id} .opt-btn`).forEach(b => b.classList.remove('selected'));
+    }
+    
+    function setCardDetail(id, field, value, element) {
+      const container = element.parentElement;
+      container.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('selected'));
+      
+      if (posterData[id][field] === value) {
+        posterData[id][field] = "";
+      } else {
+        posterData[id][field] = value;
+        element.classList.add('selected');
+      }
+      updateSummaryAndProgress();
+    }
+
+    // ── INTERACTIVE MOCKUP CUSTOMIZER CODE ──
+    const modalBackdrop = document.getElementById('customizerModal');
+    const virtualFrame = document.getElementById('virtualFrame');
+    const virtualImage = document.getElementById('virtualImage');
+    const virtualFurniture = document.getElementById('virtualFurniture');
+    const customizerPosterName = document.getElementById('customizerPosterName');
+    const customizerCategory = document.getElementById('customizerCategory');
+    
+    // Modal Vote Elements
+    const mYesBtn = document.getElementById('mYesBtn');
+    const mNoBtn = document.getElementById('mNoBtn');
+    const modalSubFeedback = document.getElementById('modalSubFeedback');
+    
+    function openCustomizer(id) {
+      activeCustomizerPosterId = id;
+      const data = posterData[id];
+      
+      // Load image & text details
+      virtualImage.src = data.image;
+      customizerPosterName.textContent = data.name;
+      customizerCategory.textContent = data.category;
+      
+      // Sync voting visual states in modal
+      mYesBtn.classList.remove('selected');
+      mNoBtn.classList.remove('selected');
+      modalSubFeedback.style.display = 'none';
+      
+      if (data.vote === 'yes') {
+        mYesBtn.classList.add('selected');
+        modalSubFeedback.style.display = 'flex';
+      } else if (data.vote === 'no') {
+        mNoBtn.classList.add('selected');
+      }
+      
+      // Sync Room Layout
+      if (data.placement === "Living Room") {
+        setRoomFurniture('living');
+      } else if (data.placement === "Bedroom") {
+        setRoomFurniture('bed');
+      } else if (data.placement === "Office") {
+        setRoomFurniture('office');
+      } else {
+        // default to living room
+        setRoomFurniture('living');
+      }
+
+      // Sync Price details to modal
+      syncModalDetails(id);
+      
+      // Open Modal
+      modalBackdrop.classList.add('open');
+      document.body.style.overflow = 'hidden'; // Lock main scroll
+    }
+    
+    function closeCustomizer() {
+      modalBackdrop.classList.remove('open');
+      document.body.style.overflow = 'auto'; // Unlock main scroll
+      activeCustomizerPosterId = null;
+    }
+    
+    // Customizer Style Controllers
+    function setRoomFurniture(style) {
+      // Reset active tab button
+      document.getElementById('btnRoomLiving').classList.remove('selected');
+      document.getElementById('btnRoomBed').classList.remove('selected');
+      document.getElementById('btnRoomOffice').classList.remove('selected');
+      
+      let placementVal = "";
+      if (style === 'living') {
+        document.getElementById('btnRoomLiving').classList.add('selected');
+        virtualFurniture.className = "virtual-furniture room-living";
+        placementVal = "Living Room";
+      } else if (style === 'bed') {
+        document.getElementById('btnRoomBed').classList.add('selected');
+        virtualFurniture.className = "virtual-furniture room-bedroom";
+        placementVal = "Bedroom";
+      } else if (style === 'office') {
+        document.getElementById('btnRoomOffice').classList.add('selected');
+        virtualFurniture.className = "virtual-furniture room-office";
+        placementVal = "Office";
+      }
+
+      // Sync to active poster data
+      const id = activeCustomizerPosterId;
+      if (id) {
+        posterData[id].placement = placementVal;
+        
+        // Sync card placement buttons
+        const cardGrid = document.getElementById(`placementGrid${id}`);
+        if (cardGrid) {
+          cardGrid.querySelectorAll('.opt-btn').forEach(btn => {
+            btn.classList.remove('selected');
+            if (btn.textContent.trim() === placementVal || (btn.textContent.trim() === "Office / Study" && placementVal === "Office")) {
+              btn.classList.add('selected');
+            }
+          });
+        }
+        updateSummaryAndProgress();
+      }
+    }
+    
+    function setRoomWallColor(color, swatchElement) {
+      document.querySelectorAll('.swatches-row .swatch-btn').forEach(b => b.classList.remove('selected'));
+      swatchElement.classList.add('selected');
+      document.getElementById('mockupView').style.backgroundColor = color;
+    }
+    
+    function setRoomFrame(style) {
+      document.getElementById('btnFrameBlack').classList.remove('selected');
+      document.getElementById('btnFrameOak').classList.remove('selected');
+      document.getElementById('btnFrameWalnut').classList.remove('selected');
+      document.getElementById('btnFrameNone').classList.remove('selected');
+      
+      // Remove all frame classes from virtual container
+      virtualFrame.classList.remove('v-frame-black', 'v-frame-oak', 'v-frame-walnut', 'v-frame-none');
+      
+      document.getElementById('btnFrame' + style.charAt(0).toUpperCase() + style.slice(1)).classList.add('selected');
+      virtualFrame.classList.add('v-frame-' + style);
+    }
+    
+    function setRoomSize(size) {
+      document.getElementById('btnSizeA3').classList.remove('selected');
+      document.getElementById('btnSizeA2').classList.remove('selected');
+      document.getElementById('btnSizeA1').classList.remove('selected');
+      
+      virtualFrame.classList.remove('v-size-a3', 'v-size-a2', 'v-size-a1');
+      
+      document.getElementById('btnSize' + size.toUpperCase()).classList.add('selected');
+      virtualFrame.classList.add('v-size-' + size);
+    }
+    
+    // Modal Voting triggers
+    function modalSetVote(voteVal) {
+      const id = activeCustomizerPosterId;
+      if (!id) return;
+      
+      // Trigger card vote to keep states synced!
+      setVote(id, voteVal, null);
+      
+      // Update visual modal selection
+      mYesBtn.classList.remove('selected');
+      mNoBtn.classList.remove('selected');
+      modalSubFeedback.style.display = 'none';
+      
+      if (posterData[id].vote === 'yes') {
+        mYesBtn.classList.add('selected');
+        modalSubFeedback.style.display = 'flex';
+      } else if (posterData[id].vote === 'no') {
+        mNoBtn.classList.add('selected');
+      }
+      
+      syncModalDetails(id);
+    }
+    
+    function syncModalDetails(id) {
+      const data = posterData[id];
+      // Reset active states on modal options
+      document.querySelectorAll('#modalFinishGrid .opt-btn').forEach(btn => {
+        btn.classList.remove('selected');
+        if (btn.textContent.trim() === data.finish) btn.classList.add('selected');
+      });
+    }
+    
+    function modalSetDetail(field, value, btnElement) {
+      const id = activeCustomizerPosterId;
+      if (!id) return;
+      
+      // Save data
+      posterData[id][field] = value;
+      
+      // Sync modal buttons
+      btnElement.parentElement.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('selected'));
+      btnElement.classList.add('selected');
+      
+      // Sync corresponding card inputs by text content matching
+      const cardGrid = document.getElementById(`${field}Grid${id}`);
+      if (cardGrid) {
+        cardGrid.querySelectorAll('.opt-btn').forEach(btn => {
+          btn.classList.remove('selected');
+          if (btn.textContent.trim() === value) {
+            btn.classList.add('selected');
+          }
+        });
+      }
+      
+      updateSummaryAndProgress();
+    }
+
+    // ── PROGRESS TRACKER & LIVE SUMMARY SYNC ──
+    const progressBanner = document.getElementById('progressBanner');
+    const progCount = document.getElementById('progCount');
+    const progBarFill = document.getElementById('progBarFill');
+    const progSummaryText = document.getElementById('progSummaryText');
+    
+    const liveSummaryEmpty = document.getElementById('liveSummaryEmpty');
+    const liveSummaryList = document.getElementById('liveSummaryList');
+    
+    function updateSummaryAndProgress() {
+      const totalPosters = Object.keys(posterData).length;
+      let reviewedCount = 0;
+      let likedCount = 0;
+      
+      // Clear live list summary inside form
+      liveSummaryList.innerHTML = "";
+      
+      Object.entries(posterData).forEach(([id, data]) => {
+        if (data.vote !== "") {
+          reviewedCount++;
+        }
+        
+        if (data.vote === 'yes') {
+          likedCount++;
+          
+          // Build live summary list item
+          const li = document.createElement('li');
+          li.className = "summary-item";
+          
+          const titleSpan = document.createElement('span');
+          titleSpan.className = "summary-item-name";
+          titleSpan.textContent = `• ${data.name}`;
+          
+          const metaSpan = document.createElement('span');
+          metaSpan.className = "summary-item-meta";
+          
+          let metaText = [];
+          if (data.finish) metaText.push(data.finish);
+          if (data.placement) metaText.push(`in ${data.placement}`);
+          metaSpan.textContent = metaText.length ? metaText.join(' — ') : 'Liked (Details pending)';
+          
+          li.appendChild(titleSpan);
+          li.appendChild(metaSpan);
+          liveSummaryList.appendChild(li);
+        }
+      });
+      
+      // Toggle empty list visual state
+      if (likedCount > 0) {
+        liveSummaryEmpty.style.display = "none";
+      } else {
+        liveSummaryEmpty.style.display = "block";
+      }
+      
+      // Update Progress Banner
+      progCount.textContent = `${reviewedCount}/${totalPosters}`;
+      const percentage = (reviewedCount / totalPosters) * 100;
+      progBarFill.style.width = `${percentage}%`;
+      
+      if (reviewedCount === 0) {
+        progSummaryText.textContent = "Start voting on designs above.";
+      } else if (reviewedCount < totalPosters) {
+        progSummaryText.textContent = `${reviewedCount} reviewed. You liked ${likedCount} designs. Keep going!`;
+      } else {
+        progSummaryText.textContent = "All designs reviewed! Complete the survey below to finish.";
+      }
+      
+      // Show/Hide progress banner
+      if (reviewedCount > 0) {
+        progressBanner.classList.add('visible');
+      } else {
+        progressBanner.classList.remove('visible');
+      }
+    }
+
+    // ── FORM OTHER VALUES SELECTION ──
+    function setSource(element, val) {
+      document.querySelectorAll('#sourceRow .source-chip').forEach(c => c.classList.remove('selected'));
+      element.classList.add('selected');
+      sourceSelection = val;
+    }
+    
+    function setWOM(element, val) {
+      document.querySelectorAll('#womRow .source-chip').forEach(c => c.classList.remove('selected'));
+      element.classList.add('selected');
+      womSelection = val;
+    }
+
+    // ── SUBMIT FORM ──
+    function submitForm() {
+      const name = document.getElementById('fname').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const city = document.getElementById('city').value;
+      const email = document.getElementById('email').value.trim();
+      const ageGroup = document.getElementById('ageGroup').value;
+      const customReq = document.getElementById('customRequest').value.trim();
+      
+      if (!name) { alert('Please enter your full name.'); return; }
+      if (!phone) { alert('Please enter your WhatsApp/phone number.'); return; }
+      if (!city) { alert('Please select your city.'); return; }
+      
+      // Compile liked & disliked lists
+      const likedPosters = [];
+      const dislikedPosters = [];
+      Object.entries(posterData).forEach(([id, data]) => {
+        if (data.vote === 'yes') {
+          likedPosters.push({
+            id: id,
+            name: data.name,
+            finish: data.finish || 'Not specified',
+            placement: data.placement || 'Not specified'
+          });
+        } else if (data.vote === 'no') {
+          dislikedPosters.push({
+            id: id,
+            name: data.name
+          });
+        }
+      });
+      
+      const likedNames = likedPosters.map(p => p.name);
+      const reviewedCount = Object.values(posterData).filter(d => d.vote !== "").length;
+      
+      // Construct submission object
+      const submission = {
+        id: 'sub_' + Date.now(),
+        timestamp: new Date().toISOString(),
+        formattedDate: new Date().toLocaleString(),
+        name: name,
+        phone: phone,
+        email: email || 'N/A',
+        city: city,
+        ageGroup: ageGroup || 'N/A',
+        source: sourceSelection || 'Not specified',
+        recommend: womSelection || 'Not specified',
+        customRequest: customReq || 'None',
+        likedPosters: likedPosters,
+        dislikedPosters: dislikedPosters
+      };
+
+      // Check if Web3Forms key is configured (checks JS constant first, then hidden HTML input, then localStorage)
+      const web3Key = (typeof WEB3FORMS_ACCESS_KEY !== 'undefined' && WEB3FORMS_ACCESS_KEY && WEB3FORMS_ACCESS_KEY !== "YOUR_ACCESS_KEY_HERE")
+                      ? WEB3FORMS_ACCESS_KEY
+                      : ((document.getElementById('web3AccessKey') && document.getElementById('web3AccessKey').value !== "YOUR_ACCESS_KEY_HERE")
+                         ? document.getElementById('web3AccessKey').value
+                         : (localStorage.getItem('wallDrop_web3Key') || ""));
+      
+      // UI Submitting state
+      const submitBtn = document.querySelector('.btn-submit');
+      const originalBtnHtml = submitBtn.innerHTML;
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<span class="spinner-icon"></span> Submitting...';
+
+      const proceedToSuccess = () => {
+        // Save submission locally
+        let submissions = [];
+        try {
+          submissions = JSON.parse(localStorage.getItem('wallDrop_submissions')) || [];
+        } catch (e) {
+          submissions = [];
+        }
+        submissions.push(submission);
+        localStorage.setItem('wallDrop_submissions', JSON.stringify(submissions));
+
+        // Pop success window fields
+        document.getElementById('sc-total').textContent = `${reviewedCount} of ${Object.keys(posterData).length} posters`;
+        document.getElementById('sc-likes').textContent = likedNames.length ? likedNames.join(', ') : 'None selected';
+        document.getElementById('sc-custom').textContent = customReq ? customReq.slice(0, 50) + (customReq.length > 50 ? '...' : '') : 'No special requests';
+        
+        // Slide transitions
+        document.getElementById('cfBody').style.display = 'none';
+        document.getElementById('cfSuccess').classList.add('show');
+        
+        // Hide floating progress banner on completion
+        progressBanner.classList.remove('visible');
+        
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalBtnHtml;
+        
+        // Scroll to top of survey form
+        document.getElementById('survey').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      };
+
+      if (web3Key) {
+        // Compile string forms for Web3Forms fields
+        const likedStr = likedPosters.map(p => `${p.name} (Material: ${p.finish}, Hanging in: ${p.placement})`).join('\n');
+        const dislikedStr = dislikedPosters.map(p => p.name).join(', ');
+
+        const formData = {
+          access_key: web3Key,
+          subject: `New WallDrop Poster Review - ${name}`,
+          from_name: "WallDrop Survey System",
+          name: name,
+          phone: phone,
+          email: email || "Not provided",
+          city: city,
+          age_group: ageGroup || "Not provided",
+          referred_by: sourceSelection || "Not specified",
+          recommendation: womSelection || "Not specified",
+          custom_request: customReq || "None",
+          liked_posters: likedStr || "None",
+          disliked_posters: dislikedStr || "None",
+          submitted_at: new Date().toLocaleString()
+        };
+
+        fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify(formData)
+        })
+        .then(async (response) => {
+          if (response.status !== 200) {
+            const json = await response.json();
+            console.error("Web3Forms submission failed:", json);
+          }
+        })
+        .catch(error => {
+          console.error("Web3Forms submission network error:", error);
+        })
+        .finally(() => {
+          proceedToSuccess();
+        });
+      } else {
+        // Just proceed to local saving and success state if key is not configured
+        // We simulate a small timeout to feel professional and matching the loader animation
+        setTimeout(proceedToSuccess, 400);
+      }
+    }
+    
+    function resetFormState() {
+      // Re-initialize details inputs
+      document.getElementById('fname').value = "";
+      document.getElementById('phone').value = "";
+      document.getElementById('email').value = "";
+      document.getElementById('city').value = "";
+      document.getElementById('ageGroup').value = "";
+      document.getElementById('customRequest').value = "";
+      
+      sourceSelection = "";
+      womSelection = "";
+      document.querySelectorAll('#sourceRow .source-chip').forEach(c => c.classList.remove('selected'));
+      document.querySelectorAll('#womRow .source-chip').forEach(c => c.classList.remove('selected'));
+      
+      // Re-enable form visibility
+      document.getElementById('cfSuccess').classList.remove('show');
+      document.getElementById('cfBody').style.display = 'flex';
+      
+      // Reset posterData vote states in memory to allow another review
+      Object.keys(posterData).forEach(id => {
+        posterData[id].vote = "";
+        posterData[id].finish = "";
+        posterData[id].placement = "";
+        
+        // Remove card styles
+        const card = document.querySelector(`.poster-card[data-id="${id}"]`);
+        if (card) {
+          card.querySelector('.buy-btn.yes').classList.remove('selected');
+          card.querySelector('.buy-btn.no').classList.remove('selected');
+          toggleDrawer(id, false);
+          clearSubOptions(id);
+        }
+      });
+      
+      updateSummaryAndProgress();
+    }
+
+    // ── ADMIN SYSTEM LOGIC ──
+    
+    // Check if admin URL parameter or hash is present
+    function checkAdminAccess() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const isAdmin = urlParams.has('admin') || window.location.hash === '#admin';
+      
+      const floatBtn = document.getElementById('adminFloatBtn');
+      if (isAdmin && floatBtn) {
+        floatBtn.style.display = 'flex';
+      }
+    }
+    
+    // Check for admin access on load and hash change
+    window.addEventListener('load', checkAdminAccess);
+    window.addEventListener('hashchange', checkAdminAccess);
+    
+    // Load saved Web3Forms key on load
+    window.addEventListener('DOMContentLoaded', () => {
+      const savedKey = localStorage.getItem('wallDrop_web3Key') || "";
+      const keyInput = document.getElementById('adminWeb3Key');
+      if (keyInput) keyInput.value = savedKey;
+    });
+
+    function saveWeb3Key() {
+      const key = document.getElementById('adminWeb3Key').value.trim();
+      localStorage.setItem('wallDrop_web3Key', key);
+      alert('Web3Forms Access Key saved successfully!');
+    }
+
+    function openAdminDashboard() {
+      document.getElementById('adminModal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+      renderAdminTable();
+      calculateStats();
+    }
+    
+    function closeAdminDashboard() {
+      document.getElementById('adminModal').classList.remove('open');
+      document.body.style.overflow = 'auto';
+    }
+    
+    function calculateStats() {
+      let submissions = [];
+      try {
+        submissions = JSON.parse(localStorage.getItem('wallDrop_submissions')) || [];
+      } catch (e) {
+        submissions = [];
+      }
+      
+      document.getElementById('statTotalSub').textContent = submissions.length;
+      
+      let totalLikes = 0;
+      const posterCounts = {};
+      const cityCounts = {};
+      
+      submissions.forEach(sub => {
+        if (sub.likedPosters) {
+          totalLikes += sub.likedPosters.length;
+          sub.likedPosters.forEach(p => {
+            posterCounts[p.name] = (posterCounts[p.name] || 0) + 1;
+          });
+        }
+        if (sub.city) {
+          cityCounts[sub.city] = (cityCounts[sub.city] || 0) + 1;
+        }
+      });
+      
+      document.getElementById('statTotalLikes').textContent = totalLikes;
+      
+      // Top Poster
+      let topPoster = 'None';
+      let topPosterVotes = 0;
+      Object.entries(posterCounts).forEach(([name, count]) => {
+        if (count > topPosterVotes) {
+          topPoster = name;
+          topPosterVotes = count;
+        }
+      });
+      document.getElementById('statTopPoster').textContent = topPoster;
+      document.getElementById('statTopPosterVotes').textContent = `${topPosterVotes} votes`;
+      
+      // Top City
+      let topCity = 'None';
+      let topCityCount = 0;
+      Object.entries(cityCounts).forEach(([city, count]) => {
+        if (count > topCityCount) {
+          topCity = city;
+          topCityCount = count;
+        }
+      });
+      document.getElementById('statTopCity').textContent = topCity;
+      document.getElementById('statTopCityCount').textContent = `${topCityCount} submissions`;
+    }
+    
+    function renderAdminTable() {
+      let submissions = [];
+      try {
+        submissions = JSON.parse(localStorage.getItem('wallDrop_submissions')) || [];
+      } catch (e) {
+        submissions = [];
+      }
+      
+      const searchQuery = document.getElementById('adminSearchInput').value.toLowerCase().trim();
+      const tableBody = document.getElementById('adminTableBody');
+      const emptyState = document.getElementById('adminEmptyState');
+      
+      tableBody.innerHTML = "";
+      
+      // Sort submissions by date descending
+      submissions.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+      
+      const filtered = submissions.filter(sub => {
+        if (!searchQuery) return true;
+        
+        const nameMatch = sub.name && sub.name.toLowerCase().includes(searchQuery);
+        const phoneMatch = sub.phone && sub.phone.includes(searchQuery);
+        const emailMatch = sub.email && sub.email.toLowerCase().includes(searchQuery);
+        const cityMatch = sub.city && sub.city.toLowerCase().includes(searchQuery);
+        const customMatch = sub.customRequest && sub.customRequest.toLowerCase().includes(searchQuery);
+        
+        return nameMatch || phoneMatch || emailMatch || cityMatch || customMatch;
+      });
+      
+      if (filtered.length === 0) {
+        emptyState.style.display = "flex";
+        document.querySelector('.admin-table').style.display = "none";
+      } else {
+        emptyState.style.display = "none";
+        document.querySelector('.admin-table').style.display = "table";
+        
+        filtered.forEach(sub => {
+          const likedCount = sub.likedPosters ? sub.likedPosters.length : 0;
+          const tr = document.createElement('tr');
+          
+          tr.innerHTML = `
+            <td style="font-size:var(--text-xs); color:var(--color-text-muted);">${sub.formattedDate || new Date(sub.timestamp).toLocaleString()}</td>
+            <td style="font-weight:700;">${sub.name}</td>
+            <td>
+              <div style="font-size:var(--text-xs); font-weight:600;">${sub.phone}</div>
+              <div style="font-size:10px; color:var(--color-text-faint);">${sub.email || ''}</div>
+            </td>
+            <td>${sub.city}</td>
+            <td><span class="badge-likes">${likedCount} liked</span></td>
+            <td style="text-align:right;">
+              <div style="display:flex; justify-content:flex-end; gap:8px;">
+                <button class="admin-btn" style="padding:4px 10px;" onclick="viewSubmissionDetails('${sub.id}')">View</button>
+                <button class="admin-btn danger" style="padding:4px 10px;" onclick="deleteSubmission('${sub.id}', event)">Delete</button>
+              </div>
+            </td>
+          `;
+          
+          tableBody.appendChild(tr);
+        });
+      }
+      lucide.createIcons();
+    }
+    
+    function viewSubmissionDetails(id) {
+      let submissions = [];
+      try {
+        submissions = JSON.parse(localStorage.getItem('wallDrop_submissions')) || [];
+      } catch (e) {
+        return;
+      }
+      
+      const sub = submissions.find(s => s.id === id);
+      if (!sub) return;
+      
+      document.getElementById('detSubName').textContent = `Review by ${sub.name}`;
+      document.getElementById('detName').textContent = sub.name;
+      document.getElementById('detPhone').textContent = sub.phone;
+      document.getElementById('detEmail').textContent = sub.email || 'N/A';
+      document.getElementById('detCity').textContent = sub.city;
+      document.getElementById('detAge').textContent = sub.ageGroup || 'N/A';
+      document.getElementById('detSource').textContent = sub.source || 'N/A';
+      document.getElementById('detRecommend').textContent = sub.recommend || 'N/A';
+      document.getElementById('detCustomReq').textContent = sub.customRequest || 'None';
+      
+      // Populate liked list
+      const likedList = document.getElementById('detLikedList');
+      likedList.innerHTML = "";
+      if (sub.likedPosters && sub.likedPosters.length > 0) {
+        sub.likedPosters.forEach(p => {
+          const li = document.createElement('li');
+          li.className = "details-poster-item";
+          li.innerHTML = `
+            <span style="font-weight:700;">${p.name}</span>
+            <span style="color:var(--color-text-muted); font-size:10px;">Material: ${p.finish || p.price || 'Not specified'} · Hanging: ${p.placement}</span>
+          `;
+          likedList.appendChild(li);
+        });
+      } else {
+        likedList.innerHTML = '<li style="font-size:var(--text-xs); color:var(--color-text-faint); font-style:italic;">No designs liked.</li>';
+      }
+      
+      // Populate disliked list
+      const dislikedContainer = document.getElementById('detDislikedContainer');
+      dislikedContainer.innerHTML = "";
+      if (sub.dislikedPosters && sub.dislikedPosters.length > 0) {
+        sub.dislikedPosters.forEach(p => {
+          const span = document.createElement('span');
+          span.style.cssText = "background:var(--color-error-bg); color:var(--color-error); padding:2px 8px; border-radius:var(--radius-full); font-weight:600;";
+          span.textContent = p.name;
+          dislikedContainer.appendChild(span);
+        });
+      } else {
+        dislikedContainer.innerHTML = '<span style="font-style:italic; color:var(--color-text-faint);">None</span>';
+      }
+      
+      document.getElementById('detailsModal').classList.add('open');
+    }
+    
+    function closeDetailsModal() {
+      document.getElementById('detailsModal').classList.remove('open');
+    }
+    
+    function deleteSubmission(id, event) {
+      if (event) event.stopPropagation();
+      if (!confirm('Are you sure you want to delete this submission? This action cannot be undone.')) return;
+      
+      let submissions = [];
+      try {
+        submissions = JSON.parse(localStorage.getItem('wallDrop_submissions')) || [];
+      } catch (e) {
+        submissions = [];
+      }
+      
+      const filtered = submissions.filter(s => s.id !== id);
+      localStorage.setItem('wallDrop_submissions', JSON.stringify(filtered));
+      
+      renderAdminTable();
+      calculateStats();
+    }
+    
+    function clearAllSubmissions() {
+      if (!confirm('CRITICAL WARNING: Are you sure you want to delete ALL feedback submissions? This will wipe the database and cannot be undone.')) return;
+      
+      localStorage.removeItem('wallDrop_submissions');
+      renderAdminTable();
+      calculateStats();
+      alert('All submission records deleted.');
+    }
+    
+    function exportSubmissionsCSV() {
+      let submissions = [];
+      try {
+        submissions = JSON.parse(localStorage.getItem('wallDrop_submissions')) || [];
+      } catch (e) {
+        submissions = [];
+      }
+      
+      if (submissions.length === 0) {
+        alert('No data to export.');
+        return;
+      }
+      
+      // Construct CSV headers
+      const headers = [
+        "Submission ID",
+        "Timestamp",
+        "Name",
+        "Phone / WhatsApp",
+        "Email",
+        "City / District",
+        "Age Group",
+        "Referral Channel",
+        "Likelihood to Recommend",
+        "Custom Print Request",
+        "Posters Liked Details",
+        "Posters Disliked List"
+      ];
+      
+      const csvRows = [headers.join(",")];
+      
+      submissions.forEach(sub => {
+        const likedDetails = sub.likedPosters ? 
+          sub.likedPosters.map(p => `${p.name} (Material: ${p.finish || p.price || 'Not specified'}, Place: ${p.placement})`).join('; ') : '';
+        const dislikedDetails = sub.dislikedPosters ? 
+          sub.dislikedPosters.map(p => p.name).join('; ') : '';
+          
+        const values = [
+          sub.id,
+          sub.formattedDate || new Date(sub.timestamp).toLocaleString(),
+          sub.name,
+          sub.phone,
+          sub.email || '',
+          sub.city,
+          sub.ageGroup || '',
+          sub.source || '',
+          sub.recommend || '',
+          sub.customRequest || '',
+          likedDetails,
+          dislikedDetails
+        ];
+        
+        // Escape values for CSV (wrap in quotes, escape existing quotes)
+        const escapedValues = values.map(val => {
+          const formatted = String(val).replace(/"/g, '""');
+          return `"${formatted}"`;
+        });
+        
+        csvRows.push(escapedValues.join(","));
+      });
+      
+      const csvString = csvRows.join("\n");
+      const blob = new Blob([csvString], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.setAttribute("href", url);
+      link.setAttribute("download", `walldrop_submissions_export_${Date.now()}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+  </script>
+</body>
+</html>
